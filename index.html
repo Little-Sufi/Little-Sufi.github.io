@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amar Sufiyan KC (@Little-Sufi) — Cybersecurity &amp; AI Engineering Portfolio</title>
+  <style>
+    :root { --bg:#050811; --card:#0c1322; --border:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#22d3ee; --green:#10b981; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:Inter,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1120px; margin:0 auto; padding:32px 20px 64px; }
+    header { padding:36px 0 28px; border-bottom:1px solid var(--border); }
+    .pill { display:inline-block; padding:4px 12px; border-radius:999px; font-size:.78rem; font-weight:700; background:#064e3b; color:#6ee7b7; border:1px solid #059669; margin-bottom:12px; }
+    h1 { font-size:clamp(2rem,4vw,3rem); color:#f8fafc; margin-bottom:10px; }
+    .lead { color:var(--muted); max-width:780px; font-size:1.05rem; margin-bottom:20px; }
+    .cta { display:flex; gap:12px; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:10px; font-weight:600; text-decoration:none; border:1px solid var(--border); color:var(--text); background:var(--card); font-size:.92rem; }
+    .btn.primary { background:linear-gradient(135deg,#06b6d4,#10b981); color:#041019; border:none; }
+    h2 { margin:36px 0 16px; font-size:1.35rem; color:#f8fafc; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; }
+    .card h3 { color:#f8fafc; margin-bottom:8px; font-size:1.08rem; }
+    .card p { color:var(--muted); font-size:.92rem; margin-bottom:16px; }
+    .card-links { display:flex; gap:10px; flex-wrap:wrap; }
+    .tag { font-size:.76rem; color:#67e8f9; font-family:ui-monospace,monospace; margin-bottom:8px; display:block; }
+    footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:.86rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="pill">CYBERSECURITY (OFFENSIVE &amp; SOC) · HARDWARE/RF · CLOUD SECURITY · AI ENGINEERING</span>
+      <h1>Amar Sufiyan KC</h1>
+      <p class="lead">Cybersecurity Specialist &amp; B.Sc. Mathematics student building offensive/defensive security tooling, multi-protocol RF hardware platforms, and local-first autonomous AI systems. Certified in CICSA V3 &amp; Google Cybersecurity; Google Cloud Skills Boost Gold League (4,101 pts).</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/Little-Sufi">GitHub (@Little-Sufi)</a>
+        <a class="btn" href="https://www.linkedin.com/in/amarsufiyankc">LinkedIn</a>
+        <a class="btn" href="https://www.skills.google/public_profiles/5a0af591-c4eb-4c6f-a095-a702fd89a489">Google Cloud Profile</a>
+        <a class="btn" href="mailto:assuamar7@gmail.com">assuamar7@gmail.com</a>
+      </div>
+    </header>
+
+    <h2>Hosted Interactive Projects &amp; Documentation</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="tag">SECURITY PIPELINE · PYTHON / STREAMLIT / CVSS v3.1</span>
+          <h3>SecLoop</h3>
+          <p>Baseline-verified security testing pipeline (XSS, SQLi, Traversal, Headers, OWASP Top 10 A01-A10) with Ollama/pattern error recovery and CVSS v3.1 HTML/Markdown reporting.</p>
+        </div>
+        <div class="card-links">
+          <a class="btn primary" href="https://little-sufi.github.io/SecLoop/">Open Web App &amp; CVSS Calc</a>
+          <a class="btn" href="https://github.com/Little-Sufi/SecLoop">Repo</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">HARDWARE / RF SECURITY · ESP32-S3 / C / C++</span>
+          <h3>ESP32-R3X</h3>
+          <p>Multi-band wireless &amp; RF auditing platform (Wi-Fi 802.11, BLE 5.0, CC1101 Sub-GHz, NRF24L01+, PN532 RFID/NFC, 500k CAN Bus, BadUSB, GPS WiGLE) with browser Web Flasher.</p>
+        </div>
+        <div class="card-links">
+          <a class="btn primary" href="https://little-sufi.github.io/ESP32-R3X/">Open Web Flasher &amp; Site</a>
+          <a class="btn" href="https://github.com/Little-Sufi/ESP32-R3X">Repo</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">AI ENGINEERING PLATFORM · TAURI 2 / PYTHON / REACT</span>
+          <h3>OMNIFORGE</h3>
+          <p>Local-first autonomous AI software engineering studio featuring 12-role agent swarms, 24+ local and cloud providers, encrypted key vault, and 10-step self-repair.</p>
+        </div>
+        <div class="card-links">
+          <a class="btn primary" href="https://little-sufi.github.io/OMNIFORGE/">Open Studio Portal</a>
+          <a class="btn" href="https://github.com/Little-Sufi/OMNIFORGE">Repo</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">OFFENSIVE &amp; DFIR PLAYBOOK · 12 DOMAINS</span>
+          <h3>Kali Linux Tools Handbook</h3>
+          <p>Structured technical playbook spanning Recon, Web/DB Testing, Active Directory, Wireless, Reverse Engineering, Post-Exploitation, and Volatility 3 / Autopsy Forensics.</p>
+        </div>
+        <div class="card-links">
+          <a class="btn primary" href="https://little-sufi.github.io/Kali-Linux-Tools-Handbook/">Browse Playbook</a>
+          <a class="btn" href="https://github.com/Little-Sufi/Kali-Linux-Tools-Handbook">Repo</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">CERTIFICATION VAULT · 21 MODULES / 79 SCRIPTS</span>
+          <h3>CEH v13 Master Vault</h3>
+          <p>Interactive 21-module CEH v13 study tracker paired with 79 syntax-verified Python offensive lab helpers and Obsidian notes.</p>
+        </div>
+        <div class="card-links">
+          <a class="btn primary" href="https://little-sufi.github.io/CEH-v13/">Open Tracker</a>
+          <a class="btn" href="https://github.com/Little-Sufi/CEH-v13">Repo</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">ADVANCED PENTESTING · MODULES 03-14</span>
+          <h3>CPENT v2 iLabs Vault</h3>
+          <p>Hands-on penetration testing manuals covering double pivoting, Active Directory Kerberos attacks, binary exploitation, and IoT hardware security.</p>
+        </div>
+        <div class="card-links">
+          <a class="btn primary" href="https://little-sufi.github.io/CPENT-iLabs/">Open Portal</a>
+          <a class="btn" href="https://github.com/Little-Sufi/CPENT-iLabs">Repo</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">DESKTOP AI OPERATOR · NODE.JS / PYTHON</span>
+          <h3>VICTOR</h3>
+          <p>Multi-tier autonomous AI host assistant combining Gemini Live audio/vision, OpenAI fallback, offline Ollama execution, and WebSocket IPC.</p>
+        </div>
+        <div class="card-links">
+          <a class="btn primary" href="https://little-sufi.github.io/victor/">Open Portal</a>
+          <a class="btn" href="https://github.com/Little-Sufi/victor">Repo</a>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span>Kerala, India · +91 7034722579</span>
+      <span>Amar Sufiyan KC (@Little-Sufi)</span>
+    </footer>
+  </div>
+</body>
+</html>
