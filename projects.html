@@ -80,7 +80,7 @@
           </div>
           <h3>OMNIFORGE Studio (Web + Native Desktop)</h3>
           <p>
-            16-panel autonomous IDE pairing a Monaco code editor, 14-node workflow studio, live browser instance (`/studio/`), and a ~25 MB Tauri 2 + Rust + WebView2 desktop app.
+            16-panel autonomous IDE pairing a Monaco code editor, 14-node workflow studio, live browser instance (<code>/studio/</code>), and a ~25 MB Tauri 2 + Rust + WebView2 desktop app.
           </p>
           <div class="tech-pills">
             <span>TypeScript</span><span>React 18</span><span>Tauri 2</span><span>Rust</span>
@@ -98,7 +98,7 @@
           </div>
           <h3>Universal AI Router &amp; Context Engine</h3>
           <p>
-            Resilient model layer spanning 20+ cloud and local runtimes (Ollama, NVIDIA NIM, OpenRouter, Groq) with adaptive `num_ctx` sizing, CUDA OOM auto-retry, and Multi-Key Vault.
+            Resilient model layer spanning 20+ cloud and local runtimes (Ollama, NVIDIA NIM, OpenRouter, Groq) with adaptive <code>num_ctx</code> sizing, CUDA OOM auto-retry, and Multi-Key Vault.
           </p>
           <div class="tech-pills">
             <span>Python 3.11</span><span>FastAPI</span><span>Ollama</span><span>25 Pytest Tests</span>
@@ -116,7 +116,7 @@
           </div>
           <h3>Defense-in-Depth Agent Guardrails</h3>
           <p>
-            Canonical path jailing (`FilesystemGuard`), 4-tier shell gating (`CommandRiskClassifier`), regex secret redaction (`SecretSanitizer`), and zero-hallucination scan guards.
+            Canonical path jailing (<code>FilesystemGuard</code>), 4-tier shell gating (<code>CommandRiskClassifier</code>), regex secret redaction (<code>SecretSanitizer</code>), and zero-hallucination scan guards.
           </p>
           <div class="tech-pills">
             <span>AppSec</span><span>Path Jailing</span><span>Audit Logs</span><span>Anti-Hallucination</span>
@@ -134,7 +134,7 @@
           </div>
           <h3>12-Agent Swarm &amp; MCP Connector Bus</h3>
           <p>
-            Parallel, Hierarchical, Competitive, and Hybrid agent swarm topologies paired with `stdio` / `SSE` / `WS` Model Context Protocol clients and 24 service connectors.
+            Parallel, Hierarchical, Competitive, and Hybrid agent swarm topologies paired with <code>stdio</code> / <code>SSE</code> / <code>WS</code> Model Context Protocol clients and 24 service connectors.
           </p>
           <div class="tech-pills">
             <span>WebSockets</span><span>MCP Protocol</span><span>Plugin Sandbox</span><span>Pytest Verified</span>
@@ -142,6 +142,60 @@
           <div class="project-links">
             <a href="omniforge.html">Explore Topologies →</a>
             <a href="#" data-case="3">Read Case Study ↗</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="security">
+          <div class="project-top">
+            <span class="tag tag-green">Defensive Security / SIEM</span>
+            <span class="mono muted">SOCPulse</span>
+          </div>
+          <h3>SOCPulse — Live Host Telemetry &amp; SIEM Triage</h3>
+          <p>
+            Real-time Linux (<code>journalctl</code>, <code>auth.log</code>, <code>ss</code>) &amp; Windows Event Log collector with SQLite byte-offset memory, MITRE ATT&amp;CK correlation, and Splunk CIM export.
+          </p>
+          <div class="tech-pills">
+            <span>Python</span><span>SQLite</span><span>Splunk CIM</span><span>MITRE ATT&amp;CK</span>
+          </div>
+          <div class="project-links">
+            <a href="https://little-sufi.github.io/SOCPulse/" target="_blank" rel="noopener">Open SOC Workbench →</a>
+            <a href="https://github.com/Little-Sufi/SOCPulse" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="security">
+          <div class="project-top">
+            <span class="tag tag-green">Offensive AppSec</span>
+            <span class="mono muted">SecLoop</span>
+          </div>
+          <h3>SecLoop — OWASP Top 10:2025 &amp; CVSS v3.1 Pipeline</h3>
+          <p>
+            Differential XSS/SQLi/LFI/CORS scanners, HTTP posture auditor, official FIRST.org CVSS v3.1 scoring, and 12-provider AI triage with checkpointed auto-resume.
+          </p>
+          <div class="tech-pills">
+            <span>Python</span><span>OWASP 2025</span><span>CVSS v3.1</span><span>6/6 E2E Tests</span>
+          </div>
+          <div class="project-links">
+            <a href="https://little-sufi.github.io/SecLoop/" target="_blank" rel="noopener">Open SecLoop Workbench →</a>
+            <a href="https://github.com/Little-Sufi/SecLoop" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="fullstack">
+          <div class="project-top">
+            <span class="tag tag-accent">Hardware &amp; RF Security</span>
+            <span class="mono muted">ESP32-R3X</span>
+          </div>
+          <h3>ESP32-R3X — Wireless &amp; RF Auditing Platform</h3>
+          <p>
+            Dual-mode ESP32-S3 firmware unifying 802.11 PMKID/deauth detection, CC1101 Sub-GHz replay/jamming alerts, NRF24L01+, PN532 RFID/NFC, 500k CAN Bus, and BLE tracker detection.
+          </p>
+          <div class="tech-pills">
+            <span>Embedded C/C++</span><span>ESP32-S3</span><span>Web Flasher</span><span>52/52 Tests</span>
+          </div>
+          <div class="project-links">
+            <a href="https://little-sufi.github.io/ESP32-R3X/" target="_blank" rel="noopener">Open ESP32-R3X Site →</a>
+            <a href="https://github.com/Little-Sufi/ESP32-R3X" target="_blank" rel="noopener">GitHub Repo ↗</a>
           </div>
         </article>
       </div>

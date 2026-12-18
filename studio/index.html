@@ -155,7 +155,7 @@ textarea { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../index.html"><img src="assets/omniforge-logo.svg" alt="OMNIFORGE Logo" /><span>OMNIFORGE Studio</span></a>
+    <a class="brand" href="https://little-sufi.github.io/OMNIFORGE/"><img src="assets/omniforge-logo.svg" alt="OMNIFORGE Logo" /><span>OMNIFORGE Studio</span></a>
     <div class="topbar-center">
       <button class="view-pill" id="viewBtnDash" onclick="setWorkspaceLayoutMode('dashboard')">📊 Dashboard</button>
       <button class="view-pill active" id="viewBtnChat" onclick="setWorkspaceLayoutMode('chat')">💬 Chat</button>
@@ -164,10 +164,9 @@ textarea { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
       <span id="wsModeBadge" class="cap-pill">VIRTUAL</span>
     </div>
     <div class="links">
-      <a href="../index.html">← Portfolio</a>
-      <a href="../omniforge.html">Architecture</a>
-      <a href="../steps.html">Build Steps</a>
-      <a href="../contact.html">Hire / Contact</a>
+      <a href="https://github.com/Little-Sufi/OMNIFORGE/releases/latest" target="_blank" rel="noopener">Desktop App</a>
+      <a href="https://github.com/Little-Sufi/OMNIFORGE" target="_blank" rel="noopener">GitHub Repo</a>
+      <a href="https://github.com/Little-Sufi/OMNIFORGE/blob/main/INSTALLATION.md" target="_blank" rel="noopener">Docs</a>
     </div>
   </header>
 
@@ -224,7 +223,8 @@ textarea { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
         </div>
 
         <h3 style="margin-top:12px;"><span>Attachments</span></h3>
-        <input type="file" id="fileInput" multiple onchange="handleFileSelect(event)" style="font-size:.74rem;" />
+        <input type="file" id="fileInput" multiple onchange="handleFilesSelected(event)" style="font-size:.74rem;" />
+        <input type="file" id="dirFallbackInput" webkitdirectory directory multiple onchange="handleDirFallbackSelected(event)" style="display:none;" />
         <div id="attList" class="att-list"></div>
       </div>
 
@@ -506,10 +506,12 @@ Probing Desktop Sidecar (:8484) and OS Bridge (:8765)...
         </div>
         <button class="scroll-bottom-btn" id="scrollBottomBtn" style="margin:-38px auto 8px;position:relative;" onclick="smartScrollChat(true)" title="Scroll to bottom">↓</button>
         <div class="compose-box">
+          <div id="composeAttList" style="display:none;flex-wrap:wrap;gap:6px;padding:6px 10px 2px;"></div>
           <textarea id="promptInput" placeholder="Ask anything, @ to mention, / for actions — coding, security enumeration, or chat... (Shift+Enter = newline, Enter = send)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}"></textarea>
           <div class="compose-bar">
             <div class="compose-left">
               <button class="chip-btn" onclick="document.getElementById('fileInput').click()" title="Attach files">+ Attach</button>
+              <button class="chip-btn" id="micBtn" onclick="toggleTalkToWrite()" title="Talk-to-Write (Noise-Filtered Voice Dictation)">🎙️ Talk</button>
               <button class="chip-btn" id="composerModelChip" onclick="selectRailTab('models')" title="Switch AI Model">🤖 <span id="composerModelLabel">pollinations · openai-fast</span></button>
               <button class="chip-btn" id="composerAccessChip" onclick="selectRailTab('terminal')" title="Host Terminal &amp; Root Bridge Status">🔓 Full Access</button>
               <button class="chip-btn" id="compactChatBtn" onclick="compactChatContext(false)" title="Compact &amp; summarize entire chat history to free context">🗜️ Compact Chat</button>
@@ -639,9 +641,9 @@ const PROVIDER_HELP = {
 };
 
 const OAI_COMP_CONFIG = {
-  nvidia_nim:    { url: "https://integrate.api.nvidia.com/v1", defaults: ["meta/llama-3.3-70b-instruct", "deepseek-ai/deepseek-r1", "deepseek-ai/deepseek-v3.2", "qwen/qwen2.5-coder-32b-instruct", "qwen/qwen3-coder-480b-a35b-instruct", "nvidia/llama-3.1-nemotron-70b-instruct"] },
+  nvidia_nim:    { url: "https://integrate.api.nvidia.com/v1", defaults: ["nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-3.5-super-vl-120b-a12b", "nvidia/nemotron-3.5-lightning-30b-a3b", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning", "mistralai/mistral-large-4-1t-a52b", "moonshotai/kimi-k3.1-pro", "z-ai/glm-5.3-flash", "google/gemma-3-12b-it"] },
   openrouter:    { url: "https://openrouter.ai/api/v1", defaults: ["meta-llama/llama-3.3-70b-instruct:free", "deepseek/deepseek-r1:free", "qwen/qwen-2.5-coder-32b-instruct:free"] },
-  groq:          { url: "https://api.groq.com/openai/v1", defaults: ["llama-3.3-70b-versatile", "qwen-qwq-32b", "deepseek-r1-distill-llama-70b"] },
+  groq:          { url: "https://api.groq.com/openai/v1", defaults: ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "meta-llama/llama-4-scout-17b-16e-instruct"] },
   cerebras:      { url: "https://api.cerebras.ai/v1", defaults: ["llama-3.3-70b", "qwen-3-coder-480b"] },
   sambanova:     { url: "https://api.sambanova.ai/v1", defaults: ["Meta-Llama-3.3-70B-Instruct", "Qwen2.5-Coder-32B-Instruct"] },
   huggingface:   { url: "https://router.huggingface.co/v1", defaults: ["Qwen/Qwen2.5-Coder-32B-Instruct", "deepseek-ai/DeepSeek-R1:fastest", "meta-llama/Llama-3.3-70B-Instruct:fastest"] },
@@ -661,7 +663,7 @@ const OAI_COMP_CONFIG = {
 
 // Providers whose API servers do not send Access-Control-Allow-Origin headers for browser requests.
 // When the Local Bridge (ws://127.0.0.1:8765) is connected, OMNIFORGE routes these through the bridge automatically.
-const CORS_PROXY_PROVIDERS = new Set(["github_models", "nvidia_nim", "groq", "sambanova", "hyperbolic", "together"]);
+const CORS_PROXY_PROVIDERS = new Set(["github_models", "nvidia_nim", "groq", "sambanova", "hyperbolic", "together", "mistral", "cohere", "fireworks", "deepinfra", "chutes", "siliconflow", "electronhub", "puter"]);
 
 async function bridgeHttpFetch(url, opts = {}) {
   const method = (opts.method || "GET").toUpperCase();
@@ -1327,8 +1329,12 @@ function updateRootButtonUI() {
 }
 
 function setTermStatus(connected, label) {
+  const wasConnected = termConnected;
   const wsOpen = !!(termWS && termWS.readyState === WebSocket.OPEN);
   termConnected = Boolean(connected || wsOpen || sidecarTermActive);
+  if (!wasConnected && termConnected && typeof syncAllProviders === "function") {
+    setTimeout(() => { void syncAllProviders(); }, 150);
+  }
   const dot = document.getElementById('termDot');
   const txt = document.getElementById('termStatusTxt');
   if (termConnected) {
@@ -1653,7 +1659,9 @@ function appendSecLog(text) {
 // ═══════════════════════════════════════════════
 async function mountLocalFolder() {
   if (!window.showDirectoryPicker) {
-    document.getElementById("wsStatus").textContent = "File System Access API not available. Use Chrome/Edge, or work in Virtual Workspace.";
+    const fb = document.getElementById("dirFallbackInput");
+    if (fb) { fb.value = ""; fb.click(); return; }
+    document.getElementById("wsStatus").textContent = "Folder picker unavailable in this browser.";
     return;
   }
   try {
@@ -1662,8 +1670,50 @@ async function mountLocalFolder() {
     await syncLocalDirToMap();
     document.getElementById("wsStatus").textContent = `Mounted: ${localDirHandle.name} (live read/write).`;
   } catch (e) {
-    document.getElementById("wsStatus").textContent = "Cancelled: " + (e.message || e);
+    if (e && e.name === "AbortError") {
+      document.getElementById("wsStatus").textContent = "Cancelled folder selection.";
+      return;
+    }
+    // Fallback for Brave / restricted browsers where showDirectoryPicker is blocked
+    const fb = document.getElementById("dirFallbackInput");
+    if (fb) { fb.value = ""; fb.click(); return; }
+    document.getElementById("wsStatus").textContent = "Folder open failed: " + (e.message || e);
   }
+}
+
+async function handleDirFallbackSelected(ev) {
+  const files = Array.from(ev.target?.files || []);
+  if (!files.length) return;
+  localDirHandle = null;
+  Object.keys(virtualFiles).forEach(k => delete virtualFiles[k]);
+  let loaded = 0;
+  let rootName = "Folder";
+  for (const f of files) {
+    const relRaw = f.webkitRelativePath || f.name;
+    const parts = relRaw.split("/").filter(Boolean);
+    if (parts.length > 1) rootName = parts[0];
+    const rel = parts.length > 1 ? parts.slice(1).join("/") : relRaw;
+    if (!rel || /(^|\/)(\.git|node_modules|__pycache__)(\/|$)/.test(rel)) continue;
+    try {
+      if (!isBinaryFile(f.name) && f.size <= 250000) {
+        virtualFiles[rel] = await f.text();
+      } else {
+        virtualFiles[rel] = `[Binary/Large file: ${(f.size/1024).toFixed(1)} KB — use Preview or Download]`;
+      }
+      loaded++;
+      if (loaded >= 120) break;
+    } catch (_) {}
+  }
+  const badge = document.getElementById("wsModeBadge");
+  if (badge) badge.textContent = "FOLDER LOADED";
+  const first = Object.keys(virtualFiles)[0];
+  if (first && typeof openFile === "function") openFile(first);
+  if (typeof saveUserWorkspaceLocal === "function") saveUserWorkspaceLocal();
+  if (typeof renderWorkspaceList === "function") renderWorkspaceList();
+  const wsStatus = document.getElementById("wsStatus");
+  if (wsStatus) wsStatus.textContent = `Loaded ${loaded} file(s) from ${rootName} (Browser Folder Mode).`;
+  setStatus(`Loaded ${loaded} file(s) from ${rootName}.`);
+  ev.target.value = "";
 }
 
 async function syncLocalDirToMap(dirHandle, prefix, depth) {
@@ -2200,17 +2250,24 @@ function renderChatMessageDom(role, text, meta, uiIdx) {
 let activeChatAbortCtrl = null;
 let chatStopRequested = false;
 
-function stopChatGeneration() {
+let activeRunToken = 0;
+let rollbackInProgress = false;
+
+function stopChatGeneration(fromRollback = false) {
   chatStopRequested = true;
+  activeRunToken++;
+  if (fromRollback) rollbackInProgress = true;
   if (activeChatAbortCtrl) {
     try { activeChatAbortCtrl.abort(); } catch (_) {}
     activeChatAbortCtrl = null;
   }
   const sendBtn = document.getElementById("sendBtn");
   const stopBtn = document.getElementById("stopBtn");
+  const swarmBtn = document.getElementById("swarmBtn");
   if (sendBtn) { sendBtn.disabled = false; sendBtn.style.display = ""; }
+  if (swarmBtn) swarmBtn.disabled = false;
   if (stopBtn) stopBtn.style.display = "none";
-  setStatus("⏹ Generation stopped.");
+  setStatus(fromRollback ? "↩️ Rolling back..." : "⏹ Generation stopped.");
 }
 
 function resolveModelNumCtx(modelName) {
@@ -2224,8 +2281,8 @@ function resolveModelNumCtx(modelName) {
 }
 
 async function rollbackToTurn(uiIdx) {
-  stopChatGeneration();
-  if (typeof uiIdx !== "number" || uiIdx < 0 || uiIdx >= uiMessages.length) return;
+  stopChatGeneration(true);
+  if (typeof uiIdx !== "number" || uiIdx < 0 || uiIdx >= uiMessages.length) { rollbackInProgress = false; return; }
   const targetMsg = uiMessages[uiIdx];
   // Find nearest fileSnapshot at or before uiIdx
   let snap = targetMsg?.fileSnapshot;
@@ -2625,7 +2682,8 @@ async function refreshAllModels(preferPrefix) {
   try {
     const r = await fetch("https://openrouter.ai/api/v1/models");
     const d = await r.json();
-    const ids  = (d.data || []).map(m => m.id);
+    const NON_CHAT_FREE = /(embed|rerank|diffusion|flux|whisper|parakeet|riva|canary|starcoder2|bge-|e5-|guard|nvclip)/i;
+    const ids  = (d.data || []).map(m => m.id).filter(id => id && !NON_CHAT_FREE.test(id));
     const pref = ["google/gemma-4-31b-it:free","google/gemma-4-26b-a4b-it:free","nvidia/nemotron-3.5-super-vl:free"];
     const ordered = [...pref.filter(id => ids.includes(id)), ...ids.filter(id => id.endsWith(":free") && !pref.includes(id))];
     if (ids.includes("openrouter/free")) ordered.push("openrouter/free");
@@ -2636,13 +2694,16 @@ async function refreshAllModels(preferPrefix) {
   const gKey = getKey("gemini");
   if (gKey) {
     try {
-      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(gKey));
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models", { headers: { "X-goog-api-key": gKey } });
       const d = await r.json();
-      discoveredByProvider.gemini = (d.models || []).filter(m => (m.supportedGenerationMethods || []).includes("generateContent")).map(m => m.name.replace(/^models\//, ""));
+      discoveredByProvider.gemini = (d.models || [])
+        .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
+        .map(m => m.name.replace(/^models\//, ""))
+        .filter(id => !/(embed|aqa|imagen|veo|tts|robotics)/i.test(id));
     } catch (_) { discoveredByProvider.gemini = []; }
   } else { discoveredByProvider.gemini = []; }
 
-  // Generic OpenAI-compatible live /models sync for NVIDIA NIM + all free/open providers
+  // Generic OpenAI-compatible live /models sync for ALL keyed providers
   for (const [pid, cfg] of Object.entries(OAI_COMP_CONFIG)) {
     if (pid === "openrouter") continue;
     if (pid === "g4f") {
@@ -2658,12 +2719,17 @@ async function refreshAllModels(preferPrefix) {
     try {
       const hdrs = pk ? { "Authorization": "Bearer " + pk } : {};
       const fetcher = (CORS_PROXY_PROVIDERS.has(pid) && termConnected) ? bridgeHttpFetch : fetch;
-      const modelsUrl = pid === "github_models" ? "https://models.github.ai/catalog/models" : (cfg.url + "/models");
+      const modelsUrl = pid === "github_models"
+        ? "https://models.github.ai/catalog/models"
+        : pid === "cohere"
+          ? "https://api.cohere.com/v1/models"
+          : (cfg.url + "/models");
       const r = await fetcher(modelsUrl, { headers: hdrs });
       if (r.ok) {
         const d = await r.json();
-        const arr = Array.isArray(d) ? d : (d.data || []);
-        const ids = arr.map(m => m.id).filter(Boolean).slice(0, 60);
+        const arr = Array.isArray(d) ? d : (d.data || d.models || []);
+        const NON_CHAT_RE = /(embed|rerank|diffusion|flux|whisper|parakeet|riva|canary|starcoder2|bge-|e5-|deplot|kosmos|corrdiff|fourcastnet|esmfold|alphafold|molmim|genmol|guard|nvclip|content-safety|topic-control|video-detector|gliner|ising-calibration|tts|audio-)/i;
+        const ids = arr.map(m => (typeof m === "string" ? m : (m.id || m.name))).filter(id => id && !NON_CHAT_RE.test(id));
         discoveredByProvider[pid] = ids.length ? ids : [...(cfg.defaults || [])];
       } else {
         discoveredByProvider[pid] = [...(cfg.defaults || [])];
@@ -2828,7 +2894,7 @@ async function runSingleAgentWithTools(roleLabel, roleInstr, provider, model, ke
     let done = false;
     for (const tc of toolCalls) {
       const VALID_SWARM_TOOLS = allowCodingTools
-        ? ["list_files","read_file","write_to_file","replace_in_file","search_files","open_file_preview","read_pdf_text","create_pdf","edit_pdf","run_terminal_command","fs_list","fs_read","fs_write","browser_open","pc_system_info","web_fetch","mcp_call","attempt_completion"]
+        ? ["list_files","read_file","write_to_file","replace_in_file","batch_replace_in_folder","delete_path","search_files","open_file_preview","read_pdf_text","create_pdf","edit_pdf","run_terminal_command","fs_list","fs_read","fs_write","fs_replace","fs_batch_replace","fs_search","fs_delete","browser_open","pc_system_info","web_fetch","mcp_call","attempt_completion"]
         : ["web_fetch","browser_open","pc_system_info","run_terminal_command","attempt_completion"];
       const resTxt = VALID_SWARM_TOOLS.includes(tc.name)
         ? await executeBrowserTool(tc.name, tc.args)
@@ -2850,11 +2916,68 @@ async function runSingleAgentWithTools(roleLabel, roleInstr, provider, model, ke
   return agentFinal;
 }
 
+async function buildAttachmentBundle(rawPrompt, caps) {
+  let textBundle = rawPrompt || "Analyze attached files.";
+  if (attachments.length) {
+    textBundle = `[PRIORITY: Analyze the user's attached file(s) below first — do NOT confuse them with unrelated workspace files.]\n\n` + textBundle;
+  }
+  const imgs = [], bins = [], attNames = [];
+  for (const a of attachments) {
+    attNames.push(a.name);
+    if (a.kind === "text") {
+      textBundle += `\n\n--- Attached File: ${a.name} (${a.size} bytes) ---\n\`\`\`\n${a.text}\n\`\`\``;
+    } else if (a.kind === "binary") {
+      let savedPathNote = "";
+      if (termConnected) {
+        try {
+          const safeName = a.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+          const wr = await sendBridgeAction({ action: "fs_write", path: `~/.omniforge/uploads/${safeName}`, content: a.base64, is_base64: true });
+          if (wr && wr.ok && wr.path) {
+            savedPathNote = `\nSaved on host disk for terminal/tool inspection (tshark, tcpdump, strings, python3, file): ${wr.path}`;
+          }
+        } catch (_) {}
+      }
+      textBundle += `\n\n--- Attached Binary File: ${a.name} (${a.size} bytes) ---${savedPathNote}\nHex Header (first 256 bytes):\n\`\`\`\n${a.hexHead || ""}\n\`\`\`\nExtracted Printable ASCII Strings (up to 12KB):\n\`\`\`\n${a.stringsOut || "(no printable ASCII strings)"}\n\`\`\``;
+    } else if (a.kind === "image") {
+      if (!caps.vision) { appendMsg("sys", `Selected model does not support images.`); return { ok: false }; }
+      imgs.push(a);
+    } else if (a.kind === "pdf") {
+      if (caps.pdf) {
+        bins.push(a);
+      } else if (typeof pdfjsLib !== "undefined") {
+        try {
+          const rawBytes = Uint8Array.from(atob(a.base64), c => c.charCodeAt(0));
+          const doc = await pdfjsLib.getDocument({ data: rawBytes }).promise;
+          let pdfTxt = "";
+          for (let p = 1; p <= Math.min(doc.numPages, 20); p++) {
+            const pg = await doc.getPage(p);
+            const tc = await pg.getTextContent();
+            pdfTxt += `\n[Page ${p}]\n` + tc.items.map(it => it.str).join(" ");
+          }
+          textBundle += `\n\n--- Attached PDF (Extracted Text): ${a.name} ---\n\`\`\`\n${pdfTxt.slice(0, 18000)}\n\`\`\``;
+        } catch (err) {
+          appendMsg("sys", `Failed to extract PDF text for '${a.name}': ${err.message || err}`);
+        }
+      } else {
+        appendMsg("sys", `Selected model does not support raw PDFs. Switch to Google Gemini.`);
+        return { ok: false };
+      }
+    } else if (a.kind === "audio") {
+      if (!caps.audio) {
+        appendMsg("sys", `Selected model does not support AUDIO. Switch to Google Gemini for audio.`);
+        return { ok: false };
+      }
+      bins.push(a);
+    }
+  }
+  return { ok: true, textBundle, imgs, bins, attNames };
+}
+
 async function runHybridSwarm() {
   if (!requireEmailLogin()) return;
   const promptEl = document.getElementById("promptInput");
-  const taskPrompt = promptEl.value.trim();
-  if (!taskPrompt) { appendMsg("sys", "Enter a task in the chat box first, then click Swarm or Launch Hybrid Swarm."); return; }
+  const rawPrompt = promptEl.value.trim();
+  if (!rawPrompt && !attachments.length) { appendMsg("sys", "Enter a task or attach a file first, then click Swarm or Launch Hybrid Swarm."); return; }
 
   const activeSpecs = [];
   for (const role of SWARM_ROLES) {
@@ -2876,12 +2999,19 @@ async function runHybridSwarm() {
     return;
   }
 
+  const { ok: bundleOk, textBundle: taskPrompt, attNames } = await buildAttachmentBundle(rawPrompt, { text: true, vision: true, audio: false, pdf: false });
+  if (!bundleOk) return;
   promptEl.value = "";
-  const isCodingTask = agenticMode() === "always" || needsAgenticTools(taskPrompt);
+  const isCodingTask = agenticMode() === "always" || needsAgenticTools(rawPrompt || taskPrompt);
   const adaptedSpecs = activeSpecs.map(s => ({ ...s, eff: adaptSwarmRoleForTask(s.role, isCodingTask) }));
   const mode = document.getElementById("swarmModeSel").value;
   const rosterSummary = adaptedSpecs.map(s => `${s.eff.label}: ${s.provider}::${s.model}`).join(" | ");
-  appendMsg("user", taskPrompt, `HYBRID SWARM (${mode.toUpperCase()} · ${isCodingTask ? "ENGINEERING" : "RESEARCH"}): ${rosterSummary}`);
+  const attMeta = attNames.length ? ` · Attached: ${attNames.join(", ")}` : "";
+  appendMsg("user", rawPrompt || "(Files attached)", `HYBRID SWARM (${mode.toUpperCase()} · ${isCodingTask ? "ENGINEERING" : "RESEARCH"}): ${rosterSummary}${attMeta}`, taskPrompt);
+  clearAttachments();
+  chatStopRequested = false;
+  rollbackInProgress = false;
+  const myRunToken = activeRunToken;
   document.getElementById("sendBtn").disabled = true;
   document.getElementById("swarmBtn").disabled = true;
 
@@ -2891,14 +3021,17 @@ async function runHybridSwarm() {
       const results = await Promise.all(
         adaptedSpecs.map(s => runSingleAgentWithTools(s.eff.label, s.eff.instr, s.provider, s.model, s.key, taskPrompt, "", isCodingTask))
       );
+      if (chatStopRequested || myRunToken !== activeRunToken) return;
       const merged = adaptedSpecs.map((s, i) => `### ${s.eff.label} (${s.provider}::${s.model})\n${results[i]}`).join("\n\n");
       historyMsgs.push({ role: "user", content: taskPrompt }, { role: "assistant", content: merged });
     } else {
       let rollingContext = "";
       for (let i = 0; i < adaptedSpecs.length; i++) {
+        if (chatStopRequested || myRunToken !== activeRunToken) return;
         const s = adaptedSpecs[i];
         setStatus(`Swarm Step ${i + 1}/${adaptedSpecs.length}: ${s.eff.label} (${s.provider}::${s.model})...`);
         const out = await runSingleAgentWithTools(s.eff.label, s.eff.instr, s.provider, s.model, s.key, taskPrompt, rollingContext, isCodingTask);
+        if (chatStopRequested || myRunToken !== activeRunToken) return;
         rollingContext += `\n\n=== ${s.eff.label} (${s.provider}::${s.model}) ===\n${out}`;
       }
       historyMsgs.push({ role: "user", content: taskPrompt }, { role: "assistant", content: rollingContext.trim() });
@@ -2954,6 +3087,24 @@ function arrayBufferToBase64(buf) {
   return btoa(bin);
 }
 
+function _extractBinaryInsights(buf) {
+  const bytes = new Uint8Array(buf);
+  const hexHead = Array.from(bytes.subarray(0, 256)).map(b => b.toString(16).padStart(2, "0")).join(" ");
+  let stringsOut = "";
+  let cur = "";
+  for (let i = 0; i < bytes.length && stringsOut.length < 12000; i++) {
+    const c = bytes[i];
+    if (c >= 32 && c <= 126) {
+      cur += String.fromCharCode(c);
+    } else {
+      if (cur.length >= 4) stringsOut += cur + "\n";
+      cur = "";
+    }
+  }
+  if (cur.length >= 4 && stringsOut.length < 12000) stringsOut += cur + "\n";
+  return { hexHead, stringsOut: stringsOut.slice(0, 12000) };
+}
+
 async function handleFilesSelected(ev) {
   for (const f of Array.from(ev.target.files || [])) {
     if (f.size > 15 * 1024 * 1024) continue;
@@ -2967,12 +3118,19 @@ async function handleFilesSelected(ev) {
     } else if (mime === "application/pdf" || f.name.toLowerCase().endsWith(".pdf")) {
       const b64 = arrayBufferToBase64(await f.arrayBuffer());
       attachments.push({ name: f.name, mime: "application/pdf", kind: "pdf", base64: b64, size: f.size });
+    } else if (isBinaryFile(f.name) || /\.(pcap|pcapng|cap|pth|pt|bin|elf|exe|dll|so|zip|tar|gz|7z|db|sqlite|sqlite3|wasm)$/i.test(f.name)) {
+      const buf = await f.arrayBuffer();
+      const b64 = arrayBufferToBase64(buf);
+      const { hexHead, stringsOut } = _extractBinaryInsights(buf);
+      attachments.push({ name: f.name, mime, kind: "binary", base64: b64, hexHead, stringsOut, size: f.size });
     } else {
       attachments.push({ name: f.name, mime: "text/plain", kind: "text", text: await f.text(), size: f.size });
     }
   }
   renderAttachments();
+  if (ev.target) ev.target.value = "";
 }
+window.handleFileSelect = handleFilesSelected;
 
 function clearAttachments() {
   attachments.length = 0;
@@ -2983,15 +3141,305 @@ function clearAttachments() {
 
 function renderAttachments() {
   const list = document.getElementById("attList");
-  list.innerHTML = "";
-  attachments.forEach((a, i) => {
-    const div = document.createElement("div");
-    div.className = "att-item";
-    div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><span>[${a.kind.toUpperCase()}] ${escapeHtml(a.name)}</span><div style="display:flex;gap:4px;"><button class="btn" onclick="previewAttachment(${i})">👁</button><button class="btn" onclick="attachments.splice(${i},1);renderAttachments();">✕</button></div></div>`;
-    if (a.kind === "image") { const img = document.createElement("img"); img.src = a.dataUrl; div.appendChild(img); }
-    if (a.kind === "audio") { const au = document.createElement("audio"); au.controls = true; au.src = a.dataUrl; div.appendChild(au); }
-    list.appendChild(div);
-  });
+  if (list) {
+    list.innerHTML = "";
+    attachments.forEach((a, i) => {
+      const div = document.createElement("div");
+      div.className = "att-item";
+      div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><span>[${a.kind.toUpperCase()}] ${escapeHtml(a.name)}</span><div style="display:flex;gap:4px;"><button class="btn" onclick="previewAttachment(${i})">👁</button><button class="btn" onclick="attachments.splice(${i},1);renderAttachments();">✕</button></div></div>`;
+      if (a.kind === "image") { const img = document.createElement("img"); img.src = a.dataUrl; div.appendChild(img); }
+      if (a.kind === "audio") { const au = document.createElement("audio"); au.controls = true; au.src = a.dataUrl; div.appendChild(au); }
+      list.appendChild(div);
+    });
+  }
+  const cList = document.getElementById("composeAttList");
+  if (cList) {
+    cList.innerHTML = "";
+    cList.style.display = attachments.length ? "flex" : "none";
+    attachments.forEach((a, i) => {
+      const chip = document.createElement("span");
+      chip.className = "chip-btn";
+      chip.style.cssText = "font-size:.72rem;padding:2px 8px;display:inline-flex;align-items:center;gap:6px;";
+      chip.innerHTML = `<span onclick="previewAttachment(${i})" style="cursor:pointer;">📎 ${escapeHtml(a.name)}</span><button onclick="attachments.splice(${i},1);renderAttachments();" style="background:none;border:none;color:#f87171;cursor:pointer;padding:0;font-size:.78rem;">✕</button>`;
+      cList.appendChild(chip);
+    });
+  }
+}
+
+// ═══════════════════════════════════════════════
+// TALK-TO-WRITE (NOISE-FILTERED VOICE DICTATION)
+// ═══════════════════════════════════════════════
+let _speechRec = null;
+let _speechListening = false;
+let _speechMode = ""; // "sr" | "rec"
+let _speechStream = null;
+let _speechAudioCtx = null;
+let _speechRecorder = null;
+let _speechChunks = [];
+let _speechBaseText = "";
+let _speechFinalBuf = "";
+let _speechMeterRaf = 0;
+
+function _cleanVoiceTranscript(raw) {
+  return String(raw || "")
+    .replace(/\b(um+|uh+|ah+|er+|hmm+)\b/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+function _resetMicBtn() {
+  const btn = document.getElementById("micBtn");
+  if (btn) {
+    btn.textContent = "🎙️ Talk";
+    btn.style.borderColor = "";
+    btn.style.color = "";
+  }
+}
+
+function _cleanupAudioGraph() {
+  if (_speechMeterRaf) { cancelAnimationFrame(_speechMeterRaf); _speechMeterRaf = 0; }
+  if (_speechAudioCtx) {
+    try { _speechAudioCtx.close(); } catch (_) {}
+    _speechAudioCtx = null;
+  }
+  if (_speechStream) {
+    try { _speechStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+    _speechStream = null;
+  }
+}
+
+function _stopTalkToWrite() {
+  _speechListening = false;
+  if (_speechMode === "sr" && _speechRec) {
+    try { _speechRec.stop(); } catch (_) {}
+    _speechRec = null;
+    _cleanupAudioGraph();
+    _resetMicBtn();
+    setStatus("Voice dictation stopped.");
+    return;
+  }
+  if (_speechMode === "rec" && _speechRecorder && _speechRecorder.state !== "inactive") {
+    try { _speechRecorder.stop(); } catch (_) {}
+    return; // onstop handles transcription & cleanup
+  }
+  _cleanupAudioGraph();
+  _resetMicBtn();
+}
+
+async function _transcribeRecordedAudio(blob) {
+  const btn = document.getElementById("micBtn");
+  if (btn) btn.textContent = "⏳ Transcribing...";
+  setStatus("🧹 Filtering noise & transcribing speech...");
+  const promptEl = document.getElementById("promptInput");
+  try {
+    const groqKey = typeof getKey === "function" ? getKey("groq") : "";
+    const gemKey  = typeof getKey === "function" ? getKey("gemini") : "";
+    const oaiKey  = typeof getKey === "function" ? getKey("openai") : "";
+    const mime = blob.type || "audio/webm";
+    const ext = mime.includes("ogg") ? "ogg" : mime.includes("mp4") ? "m4a" : "webm";
+    let transcript = "";
+
+    if (groqKey) {
+      const fd = new FormData();
+      fd.append("file", blob, `dictation.${ext}`);
+      fd.append("model", "whisper-large-v3-turbo");
+      const r = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + groqKey },
+        body: fd
+      });
+      const d = await r.json();
+      if (r.ok && d.text) transcript = d.text;
+    } else if (gemKey) {
+      const b64 = arrayBufferToBase64(await blob.arrayBuffer());
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-goog-api-key": gemKey },
+        body: JSON.stringify({
+          contents: [{ parts: [
+            { text: "Transcribe the spoken words in this audio cleanly with proper punctuation. Output ONLY the transcribed text, nothing else." },
+            { inlineData: { mimeType: mime.split(";")[0], data: b64 } }
+          ]}]
+        })
+      });
+      const d = await r.json();
+      transcript = d?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
+    } else if (oaiKey) {
+      const fd = new FormData();
+      fd.append("file", blob, `dictation.${ext}`);
+      fd.append("model", "whisper-1");
+      const r = await fetch("https://api.openai.com/v1/audio/transcriptions", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + oaiKey },
+        body: fd
+      });
+      const d = await r.json();
+      if (r.ok && d.text) transcript = d.text;
+    } else {
+      setStatus("Brave/Firefox blocked built-in Web Speech. Link a free Groq or Gemini key in 🤖 Models for universal noise-filtered voice-to-text.");
+      return;
+    }
+
+    const cleaned = _cleanVoiceTranscript(transcript);
+    if (cleaned) {
+      const base = promptEl.value ? (promptEl.value.trimEnd() + " ") : "";
+      promptEl.value = (base + cleaned).trimStart();
+      promptEl.scrollTop = promptEl.scrollHeight;
+      setStatus("✅ Voice transcribed (noise-filtered).");
+    } else {
+      setStatus("No speech detected.");
+    }
+  } catch (err) {
+    setStatus("Transcription failed: " + (err.message || err));
+  } finally {
+    _resetMicBtn();
+  }
+}
+
+async function _startNoiseFilteredRecorder() {
+  const btn = document.getElementById("micBtn");
+  try {
+    _speechStream = await navigator.mediaDevices.getUserMedia({
+      audio: { noiseSuppression: true, echoCancellation: true, autoGainControl: true }
+    });
+  } catch (err) {
+    setStatus("Microphone access denied: " + (err.message || err));
+    _resetMicBtn();
+    return;
+  }
+  _speechMode = "rec";
+  _speechListening = true;
+  _speechChunks = [];
+
+  // Real WebAudio DSP Noise Filter: HighPass (85Hz) + LowPass (7500Hz) + Compressor
+  let recordStream = _speechStream;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) {
+      const ctx = new AC();
+      _speechAudioCtx = ctx;
+      const src = ctx.createMediaStreamSource(_speechStream);
+      const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 85;
+      const lp = ctx.createBiquadFilter(); lp.type = "lowpass";  lp.frequency.value = 7500;
+      const comp = ctx.createDynamicsCompressor();
+      const analyser = ctx.createAnalyser(); analyser.fftSize = 256;
+      const dest = ctx.createMediaStreamDestination();
+      src.connect(hp); hp.connect(lp); lp.connect(comp); comp.connect(analyser); comp.connect(dest);
+      recordStream = dest.stream;
+
+      const dataArr = new Uint8Array(analyser.frequencyBinCount);
+      const tick = () => {
+        if (!_speechListening || _speechMode !== "rec") return;
+        analyser.getByteFrequencyData(dataArr);
+        const avg = dataArr.reduce((a, b) => a + b, 0) / (dataArr.length || 1);
+        const bars = avg > 35 ? "▮▮▮" : avg > 18 ? "▮▮·" : avg > 6 ? "▮··" : "···";
+        if (btn) btn.textContent = `🔴 ${bars} Stop`;
+        _speechMeterRaf = requestAnimationFrame(tick);
+      };
+      _speechMeterRaf = requestAnimationFrame(tick);
+    }
+  } catch (_) {}
+
+  const rec = new MediaRecorder(recordStream);
+  _speechRecorder = rec;
+  rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) _speechChunks.push(e.data); };
+  rec.onstop = async () => {
+    const blob = new Blob(_speechChunks, { type: rec.mimeType || "audio/webm" });
+    _speechChunks = [];
+    _cleanupAudioGraph();
+    await _transcribeRecordedAudio(blob);
+  };
+  if (btn) {
+    btn.textContent = "🔴 Noise Filter ON · Stop";
+    btn.style.borderColor = "#ef4444";
+    btn.style.color = "#fca5a5";
+  }
+  setStatus("🎙️ Recording with DSP Noise Filter (85Hz–7.5kHz)... Click again to transcribe.");
+  rec.start(250);
+}
+
+async function toggleTalkToWrite() {
+  if (_speechListening) {
+    _stopTalkToWrite();
+    return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const promptEl = document.getElementById("promptInput");
+  const btn = document.getElementById("micBtn");
+
+  if (!SR) {
+    await _startNoiseFilteredRecorder();
+    return;
+  }
+
+  // Request mic permission with noiseSuppression, then immediately release stream so SpeechRecognition isn't blocked on Linux
+  try {
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      const tmp = await navigator.mediaDevices.getUserMedia({
+        audio: { noiseSuppression: true, echoCancellation: true, autoGainControl: true }
+      });
+      tmp.getTracks().forEach(t => t.stop());
+    }
+  } catch (err) {
+    setStatus("Microphone access denied: " + (err.message || err));
+    return;
+  }
+
+  const rec = new SR();
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.lang = navigator.language || "en-US";
+  _speechRec = rec;
+  _speechMode = "sr";
+  _speechListening = true;
+  _speechBaseText = promptEl.value ? (promptEl.value.trimEnd() + " ") : "";
+  _speechFinalBuf = "";
+  if (btn) {
+    btn.textContent = "🔴 Listening · Stop";
+    btn.style.borderColor = "#ef4444";
+    btn.style.color = "#fca5a5";
+  }
+  setStatus("🎙️ Listening (Noise Filter ON)... Speak now.");
+
+  rec.onresult = (ev) => {
+    let interim = "";
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const txt = ev.results[i][0]?.transcript || "";
+      if (ev.results[i].isFinal) {
+        const cleaned = _cleanVoiceTranscript(txt);
+        if (cleaned) _speechFinalBuf += (_speechFinalBuf ? " " : "") + cleaned;
+      } else {
+        interim += txt;
+      }
+    }
+    const cleanInterim = _cleanVoiceTranscript(interim);
+    const combined = [_speechFinalBuf, cleanInterim].filter(Boolean).join(" ");
+    promptEl.value = (_speechBaseText + combined).trimStart();
+    promptEl.scrollTop = promptEl.scrollHeight;
+  };
+  rec.onerror = async (ev) => {
+    if (ev.error === "network" || ev.error === "service-not-allowed") {
+      // Brave blocks cloud Web Speech; seamlessly switch to Noise-Filtered DSP Recorder
+      _speechListening = false;
+      _speechRec = null;
+      await _startNoiseFilteredRecorder();
+      return;
+    }
+    if (ev.error !== "aborted" && ev.error !== "no-speech") {
+      setStatus("Mic error: " + ev.error);
+      _stopTalkToWrite();
+    }
+  };
+  rec.onend = () => {
+    if (_speechListening && _speechMode === "sr") {
+      try { rec.start(); } catch (_) { _stopTalkToWrite(); }
+    }
+  };
+  try {
+    rec.start();
+  } catch (err) {
+    await _startNoiseFilteredRecorder();
+  }
 }
 
 function previewAttachment(i) {
@@ -3175,7 +3623,9 @@ function addCustomPluginPrompt() {
 // ═══════════════════════════════════════════════
 function buildAgenticSystemPrompt(taskKind = "coding") {
   const filesList = Object.keys(virtualFiles).sort().join(", ") || "(empty)";
-  const termAvail = termConnected ? "YES — use run_terminal_command for shell commands and web_fetch for HTTP data" : "NO — bridge not connected (web_fetch uses browser CORS fetch only)";
+  const termAvail = termConnected
+    ? "YES — LIVE AND CONNECTED RIGHT NOW. You HAVE full real host shell access via run_terminal_command and web_fetch. NEVER say you lack terminal/web tools."
+    : "NO — bridge not connected (web_fetch uses browser CORS fetch only)";
   const mcpToolDesc = Object.values(mcpServers)
     .flatMap(s => (s.tools || []).map(t => `- server_id="${s.id}", tool="${t.name}": ${t.description || ""}`))
     .join("\n") || "(none connected)";
@@ -3219,7 +3669,7 @@ Active Plugins & Skills:
 ${activePluginsPrompt}
 
 CRITICAL TOOL RULES:
-1. You MUST only call tools from this EXACT list: list_files, read_file, write_to_file, replace_in_file, search_files, open_file_preview, read_pdf_text, create_pdf, edit_pdf, run_terminal_command, fs_list, fs_read, fs_write, browser_open, pc_system_info, web_fetch, mcp_call, attempt_completion.
+1. You MUST only call tools from this EXACT list: list_files, read_file, write_to_file, replace_in_file, batch_replace_in_folder, delete_path, search_files, open_file_preview, read_pdf_text, create_pdf, edit_pdf, run_terminal_command, fs_list, fs_read, fs_write, fs_replace, fs_batch_replace, fs_search, fs_delete, browser_open, pc_system_info, web_fetch, mcp_call, attempt_completion.
 2. NEVER invent or use any other tool name, and NEVER fabricate file contents, command outputs, [CMD] / [SUCCESS] logs, fake nmap/curl/ping results, or live market prices.
 3. Every command or file action MUST use a real <tool_call> and wait for the real tool output. If the Terminal Bridge is NOT connected, NEVER simulate shell output—tell the user to connect the Local Terminal Bridge (ws://127.0.0.1:8765).
 3. If the user sends a greeting, question, or casual message with no file/code/workspace task, respond conversationally WITHOUT calling any tools.
@@ -3354,6 +3804,50 @@ async function executeBrowserTool(name, args) {
     if (!s || !virtualFiles[p].includes(s)) return `Target text not found in ${p}`;
     await writeWorkspaceFile(p, virtualFiles[p].replace(s, r));
     return `Patched ${p}`;
+  }
+  if (name === "batch_replace_in_folder") {
+    const folder = String(args.path || ".").replace(/^\/+|\/+$/g, "");
+    const s = String(args.search_text || "");
+    const r = String(args.replace_text || "");
+    const glob = String(args.file_glob || "*").trim();
+    if (!s) return "Missing search_text";
+    const globRe = glob === "*" ? /.*/ : new RegExp("^" + glob.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$", "i");
+    const edited = [];
+    for (const [fn, content] of Object.entries(virtualFiles)) {
+      if (isBinaryFile(fn)) continue;
+      if (folder && folder !== "." && !fn.startsWith(folder + "/")) continue;
+      const baseName = fn.split("/").pop() || fn;
+      if (!globRe.test(baseName)) continue;
+      if (content.includes(s)) {
+        await writeWorkspaceFile(fn, content.split(s).join(r));
+        edited.push(fn);
+      }
+    }
+    return edited.length ? `Updated ${edited.length} file(s): ${edited.join(", ")}` : `No matching files contained target text.`;
+  }
+  if (name === "delete_path") {
+    const p = (args.path || "").replace(/^\/+/, "");
+    if (!p) return "Missing path";
+    const prefix = p + "/";
+    const matched = Object.keys(virtualFiles).filter(k => k === p || k.startsWith(prefix));
+    if (!matched.length && !localDirHandle) return `File not found: ${p}`;
+    for (const k of matched) delete virtualFiles[k];
+    if (localDirHandle) {
+      try {
+        const parts = p.split("/").filter(Boolean);
+        let dir = localDirHandle;
+        for (let i = 0; i < parts.length - 1; i++) {
+          dir = await dir.getDirectoryHandle(parts[i]);
+        }
+        await dir.removeEntry(parts[parts.length - 1], { recursive: true });
+      } catch (err) {
+        if (!matched.length) return `Delete failed for ${p}: ${err.message}`;
+      }
+    }
+    if (typeof saveUserWorkspaceLocal === "function") saveUserWorkspaceLocal();
+    if (typeof renderWorkspaceList === "function") renderWorkspaceList();
+    if (typeof renderFileTree === "function") renderFileTree();
+    return `Deleted ${p} from workspace`;
   }
   if (name === "search_files") {
     const pat  = String(args.pattern || "").toLowerCase();
@@ -3493,6 +3987,44 @@ async function executeBrowserTool(name, args) {
     if (!res.ok) return `fs_write failed: ${res.error}`;
     return `Written ${res.bytes ?? 0} bytes to ${res.path}`;
   }
+  if (name === "fs_replace") {
+    const res = await sendBridgeAction({
+      action: "fs_replace",
+      path: args.path || "",
+      target: String(args.target ?? args.old_str ?? ""),
+      replacement: String(args.replacement ?? args.new_str ?? ""),
+      all: !!args.all
+    });
+    if (!res.ok) return `fs_replace failed: ${res.error}`;
+    return `Replaced ${res.replaced ?? 1} occurrence(s) in ${res.path}`;
+  }
+  if (name === "fs_batch_replace") {
+    const res = await sendBridgeAction({
+      action: "fs_batch_replace",
+      path: args.path || "",
+      target: String(args.target ?? args.old_str ?? ""),
+      replacement: String(args.replacement ?? args.new_str ?? ""),
+      ext_filter: args.ext_filter || ""
+    });
+    if (!res.ok) return `fs_batch_replace failed: ${res.error}`;
+    return `Batch replaced across ${res.files_modified ?? 0} file(s) (${res.replacements ?? 0} total) in ${res.path}`;
+  }
+  if (name === "fs_search") {
+    const res = await sendBridgeAction({
+      action: "fs_search",
+      path: args.path || "",
+      query: String(args.query ?? ""),
+      ext_filter: args.ext_filter || "",
+      max_results: args.max_results ?? 50
+    });
+    if (!res.ok) return `fs_search failed: ${res.error}`;
+    return (res.matches || []).length ? res.matches.map(m => `${m.file}:${m.line}: ${m.text}`).join("\n") : "No matches found.";
+  }
+  if (name === "fs_delete") {
+    const res = await sendBridgeAction({ action: "fs_delete", path: args.path || "", recursive: !!args.recursive });
+    if (!res.ok) return `fs_delete failed: ${res.error}`;
+    return `Deleted ${res.path}`;
+  }
   if (name === "browser_open") {
     const url = String(args.url || "").trim();
     const mode = String(args.mode || "open").trim();
@@ -3541,7 +4073,7 @@ async function executeBrowserTool(name, args) {
     appendSecLog(`${asRoot ? '# ' : '$ '}${cmd}\n${out}\n`);
     return out || `Command exited with code ${result.returncode ?? 0}`;
   }
-  return `Unknown tool: ${name}. Valid tools: list_files, read_file, write_to_file, replace_in_file, search_files, fs_list, fs_read, fs_write, browser_open, pc_system_info, web_fetch, mcp_call, run_terminal_command, attempt_completion.`;
+  return `Unknown tool: ${name}. Valid tools: list_files, read_file, write_to_file, replace_in_file, batch_replace_in_folder, delete_path, search_files, open_file_preview, read_pdf_text, create_pdf, edit_pdf, fs_list, fs_read, fs_write, fs_replace, fs_batch_replace, fs_search, fs_delete, browser_open, pc_system_info, web_fetch, mcp_call, run_terminal_command, attempt_completion.`;
 }
 
 // ═══════════════════════════════════════════════
@@ -3553,7 +4085,9 @@ async function _readSseStream(res, onDelta) {
   const dec = new TextDecoder();
   let buf = "";
   let fullText = "";
+  let reasonText = "";
   let actualModel = "";
+  const tcMap = {};
   while (true) {
     const { value, done } = await reader.read();
     if (done) break;
@@ -3568,15 +4102,36 @@ async function _readSseStream(res, onDelta) {
       try {
         const obj = JSON.parse(payload);
         if (obj.model) actualModel = obj.model;
-        const delta = obj?.choices?.[0]?.delta?.content ?? obj?.choices?.[0]?.message?.content ?? "";
+        const ch0 = obj?.choices?.[0] || {};
+        const dObj = ch0.delta || ch0.message || {};
+        const delta = dObj.content ?? "";
+        const rDelta = dObj.reasoning_content ?? dObj.reasoning ?? "";
+        if (rDelta) {
+          reasonText += rDelta;
+          if (onDelta && !fullText) onDelta(`<think>${reasonText}</think>`);
+        }
         if (delta) {
           fullText += delta;
-          if (onDelta) onDelta(fullText);
+          if (onDelta) onDelta((reasonText ? `<think>${reasonText}</think>\n` : "") + fullText);
+        }
+        if (Array.isArray(dObj.tool_calls)) {
+          for (const tc of dObj.tool_calls) {
+            const idx = tc.index ?? 0;
+            if (!tcMap[idx]) tcMap[idx] = { name: "", args: "" };
+            if (tc.function?.name) tcMap[idx].name += tc.function.name;
+            if (tc.function?.arguments) tcMap[idx].args += tc.function.arguments;
+          }
         }
       } catch (_) {}
     }
   }
-  return fullText ? { reply: fullText, actualModel } : null;
+  const tcXml = Object.values(tcMap)
+    .filter(t => t.name)
+    .map(t => `<tool_call><name>${t.name}</name><arguments>${t.args || "{}"}</arguments></tool_call>`)
+    .join("\n");
+  const combined = ((reasonText ? `<think>${reasonText}</think>\n` : "") + fullText + (tcXml ? `\n${tcXml}` : "")).trim();
+  const out = combined || (reasonText ? reasonText : "");
+  return out ? { reply: out, actualModel } : null;
 }
 
 async function callSingleProviderTurn(provider, model, key, msgs, onDelta) {
@@ -3644,8 +4199,8 @@ async function callSingleProviderTurn(provider, model, key, msgs, onDelta) {
     if (sysMsg) body.systemInstruction = { parts: [{ text: sysMsg.content }] };
     const sig = activeChatAbortCtrl ? activeChatAbortCtrl.signal : undefined;
     const res  = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,
-      { method: "POST", headers: { "Content-Type": "application/json" }, signal: sig, body: JSON.stringify(body) }
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      { method: "POST", headers: { "Content-Type": "application/json", "X-goog-api-key": key }, signal: sig, body: JSON.stringify(body) }
     );
     const data = await res.json();
     if (!res.ok || data.error) throw new Error(data.error?.message || `HTTP ${res.status}`);
@@ -3710,7 +4265,12 @@ async function callSingleProviderTurn(provider, model, key, msgs, onDelta) {
   });
 
   const strictLock = document.getElementById("strictLockChk").checked;
-  const tryList    = (provider === "openrouter" && !strictLock && model !== "openrouter/free") ? [model, "openrouter/free"] : [model];
+  const fallbackPool = !strictLock
+    ? (discoveredByProvider[provider] || cfg?.defaults || []).filter(m => m && m !== model).slice(0, 3)
+    : [];
+  const tryList = (provider === "openrouter" && !strictLock && model !== "openrouter/free")
+    ? [model, "openrouter/free"]
+    : [model, ...fallbackPool];
   const useBridge  = CORS_PROXY_PROVIDERS.has(provider) && termConnected;
   const useStream  = Boolean(onDelta) && !useBridge;
   let lastErr = "";
@@ -3728,11 +4288,31 @@ async function callSingleProviderTurn(provider, model, key, msgs, onDelta) {
       const raw  = await res.text();
       let data   = {};
       try { data = JSON.parse(raw); } catch (_) { data = { raw }; }
-      if (res.ok && data?.choices?.[0]?.message?.content) {
-        if (onDelta) onDelta(data.choices[0].message.content);
-        return { reply: data.choices[0].message.content, actualModel: data.model || cand };
+      const msgObj = data?.choices?.[0]?.message;
+      const nativeToolXml = Array.isArray(msgObj?.tool_calls) && msgObj.tool_calls.length
+        ? msgObj.tool_calls.map(tc => `<tool_call><name>${tc.function?.name || ""}</name><arguments>${tc.function?.arguments || "{}"}</arguments></tool_call>`).join("\n")
+        : "";
+      const extractedText = (msgObj?.content || "") + (nativeToolXml ? `\n${nativeToolXml}` : "");
+      const finalReply = extractedText.trim() || (msgObj?.reasoning_content ? `<think>${msgObj.reasoning_content}</think>\n${msgObj.reasoning_content}` : "");
+      if (res.ok && finalReply) {
+        if (onDelta) onDelta(finalReply);
+        return { reply: finalReply, actualModel: data.model || cand };
+      }
+      if (res.ok && !finalReply) {
+        lastErr = `HTTP 200 (${cand}): Model returned empty content.`;
+        if (!strictLock) continue;
+        break;
       }
       lastErr = `HTTP ${res.status} (${cand}): ${data?.error?.message || raw || res.status}`;
+      const isModelRetired = res.status === 404 || res.status === 410 || (res.status === 400 && /decommission|deprecated|does not exist|not found|not supported|model_not_found/i.test(lastErr));
+      if (isModelRetired) {
+        if (Array.isArray(discoveredByProvider[provider])) {
+          discoveredByProvider[provider] = discoveredByProvider[provider].filter(m => m !== cand);
+          rebuildUnifiedDropdown();
+        }
+        if (!strictLock) continue;
+        break;
+      }
       if (res.status === 402) {
         const tier = PROVIDER_TIER[provider] || "paid";
         lastErr = `HTTP 402 (${cand}): Subscription/credits required. ${tier === "paid" ? "⚠️ This is a PAID provider — switch to a 🟢 FREE provider like Pollinations or G4F." : "Your free tier quota may be exhausted. Try another free provider."}`;
@@ -3819,22 +4399,8 @@ async function sendChat() {
   }
 
   const caps = getModelCaps(provider, model);
-  let textBundle = rawPrompt || "Analyze attached files.";
-  const imgs = [], bins = [];
-  for (const a of attachments) {
-    if (a.kind === "text") {
-      textBundle += `\n\n--- Attached File: ${a.name} ---\n\`\`\`\n${a.text}\n\`\`\``;
-    } else if (a.kind === "image") {
-      if (!caps.vision) { appendMsg("sys", `Model '${model}' does not support images.`); return; }
-      imgs.push(a);
-    } else if (a.kind === "audio" || a.kind === "pdf") {
-      if ((a.kind === "audio" && !caps.audio) || (a.kind === "pdf" && !caps.pdf)) {
-        appendMsg("sys", `Model '${model}' does not support ${a.kind.toUpperCase()}. Switch to Google Gemini for audio/PDF.`);
-        return;
-      }
-      bins.push(a);
-    }
-  }
+  const { ok: bundleOk, textBundle, imgs, bins, attNames } = await buildAttachmentBundle(rawPrompt, caps);
+  if (!bundleOk) return;
 
   promptEl.value = "";
   if (editingFromUiIndex !== null && editingFromUiIndex >= 0 && editingFromUiIndex < uiMessages.length) {
@@ -3845,9 +4411,12 @@ async function sendChat() {
     persistCurrentTurnState();
     loadChatSession(activeSessionId);
   }
-  appendMsg("user", rawPrompt || "(Files attached)", attachments.length ? `Attached: ${attachments.map(x => x.name).join(", ")}` : "", textBundle);
+  appendMsg("user", rawPrompt || "(Files attached)", attNames.length ? `Attached: ${attNames.join(", ")}` : "", textBundle);
   historyMsgs.push({ role: "user", content: textBundle, _images: imgs, _binary: bins });
+  clearAttachments();
   chatStopRequested = false;
+  rollbackInProgress = false;
+  const myRunToken = activeRunToken;
   activeChatAbortCtrl = new AbortController();
   const sendBtnEl = document.getElementById("sendBtn");
   const stopBtnEl = document.getElementById("stopBtn");
@@ -3948,12 +4517,28 @@ async function sendChat() {
     }
     addTraceLine(`Mode: ${useAgentic ? `Agentic (max ${maxSteps} steps)` : "Direct Chat"} · Provider: ${provider.toUpperCase()} · Model: ${model}`, "#7dd3fc");
     if (useAgentic && secTargetDetected) {
-      addTraceLine(`🛡️ Security Lab Target Detected (${secTargetDetected}) — Autonomous host-terminal enumeration active`, "#f472b6");
+      addTraceLine(`🛡️ Security Lab Target Detected (${secTargetDetected}) — Autonomous enumeration active`, "#f472b6");
       const secField = document.getElementById("secTarget");
       if (secField && /\d+\.\d+\.\d+\.\d+|^https?:\/\//i.test(secTargetDetected)) secField.value = secTargetDetected;
+      let targetBootstrap = "";
+      if (/^https?:\/\//i.test(secTargetDetected)) {
+        try {
+          addTraceLine(`🌐 Inspecting target URL ${secTargetDetected}...`, "#38bdf8");
+          const fetched = await executeBrowserTool("web_fetch", { url: secTargetDetected });
+          if (fetched && !fetched.startsWith("web_fetch failed")) {
+            let ttydHint = "";
+            if (/ttyd|xterm|TTYD_WEB_TERMINAL_DETECTED/i.test(fetched)) {
+              const wsUrl = secTargetDetected.replace(/^http/i, "ws").replace(/\/+$/, "") + "/ws";
+              ttydHint = `\n[TTYD WEB TERMINAL DETECTED at ${secTargetDetected}]\nThis challenge exposes a remote Linux shell over ttyd WebSocket (${wsUrl}). Do NOT scan your local PC! Connect to ${wsUrl} using python3 + websockets (subprotocol ['tty']) via run_terminal_command, e.g.:\npython3 -c "import asyncio,json,websockets; async def f():\n  async with websockets.connect('${wsUrl}', subprotocols=['tty']) as w:\n    await w.send(json.dumps({'AuthToken':'','columns':120,'rows':40})); await w.send(b'0ls -la; cat README.txt 2>/dev/null\\n');\n    for _ in range(12): print(await asyncio.wait_for(w.recv(), 1.5))\nasyncio.run(f())"\n`;
+            }
+            targetBootstrap = `\n\n[VERIFIED INITIAL PAGE FETCH (${secTargetDetected})]\n${String(fetched).slice(0, 6000)}${ttydHint}\n`;
+            addTraceLine(`✓ Fetched target page (${String(fetched).length} chars)`, "#34d399");
+          }
+        } catch (_) {}
+      }
       historyMsgs.push({
         role: "user",
-        content: `[SECURITY LAB MONITOR — Target: ${secTargetDetected}]\nNative Terminal Bridge Connected: ${termConnected ? "YES (run_terminal_command & pc_system_info available)" : "NO (use web_fetch or ask user to connect Local Bridge ws://127.0.0.1:8765 for nmap/gobuster/local shell)"}.\nINSTRUCTIONS: Actively enumerate the target using available host terminal tools (nmap, curl, dig, gobuster, ffuf, nuclei, python3, etc.) and web_fetch. Inspect each command's output, adapt your next command based on findings, answer every lab question/flag requested, and provide a full step-by-step verified report.\nANTI-HALLUCINATION: NEVER simulate or fabricate [CMD], [SUCCESS], nmap, curl, or ping output in plain text. If Native Terminal Bridge Connected is NO, tell the user to connect ws://127.0.0.1:8765 in the Terminal tab instead of inventing scan results.`
+        content: `[SECURITY LAB MONITOR — Target: ${secTargetDetected}]\nNative Terminal Bridge Connected: ${termConnected ? "YES (run_terminal_command, browser_open, web_fetch, & pc_system_info available)" : "NO (use web_fetch or ask user to connect Local Bridge ws://127.0.0.1:8765 for nmap/gobuster/local shell)"}.\nINSTRUCTIONS: If a challenge URL (http/https) was provided, inspect that target URL first (via web_fetch or browser_open mode="read_dom") and follow any login/SSH/web-shell instructions on the page—do NOT confuse your local laptop with the remote challenge host! Use run_terminal_command (ssh, curl, ss, netstat, nc, nmap, python3, etc.) and inspect each output adaptively until you retrieve the flag or complete the task.\nANTI-HALLUCINATION: NEVER simulate or fabricate [CMD], [SUCCESS], nmap, curl, or ping output in plain text.${targetBootstrap}`
       });
     }
     if (useAgentic && Object.keys(virtualFiles || {}).length > 0 && /folder|directory|file|manifest|script|look|analy[sz]e|purpose|contain|inspect|what/i.test(rawPrompt)) {
@@ -3963,7 +4548,7 @@ async function sendChat() {
       historyMsgs.push({ role: "user", content: snap });
     }
 
-    let retriedHallucination = false;
+    let toolRetryCount = 0;
     for (let step = 0; step < maxSteps; step++) {
       if (chatStopRequested) break;
       const turnMsgs = useAgentic
@@ -4016,19 +4601,28 @@ async function sendChat() {
         clearInterval(heartbeatId);
       }
 
+      if (chatStopRequested || myRunToken !== activeRunToken) {
+        clearInterval(timerId);
+        progressCard.remove();
+        break;
+      }
       const { reply: rawReply, actualModel } = callRes;
       const reply = stripThinkBlock(rawReply);
       historyMsgs.push({ role: "assistant", content: rawReply });
 
       const toolCalls = useAgentic ? parseAgentToolCalls(rawReply) : [];
       if (!toolCalls.length) {
-        const looksFabricatedCmd = /(?:^|\n)\s*\[CMD\]|\bStarting Nmap\b|\bNmap scan report for\b|\[SUCCESS\]\s*(?:Command|Scan|Found)/i.test(reply);
-        if (useAgentic && totalToolsRun === 0 && looksFabricatedCmd && !retriedHallucination && step < maxSteps - 1) {
-          retriedHallucination = true;
-          addTraceLine("⚠️ Blocked simulated [CMD]/scan prose — enforcing real tool execution...", "#fbbf24");
+        const mainProseOnly = String(rawReply || "").replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+        const looksFabricatedCmd = /(?:^|\n)\s*\[CMD\]|\bStarting Nmap\b|\bNmap scan report for\b|\[SUCCESS\]\s*(?:Command|Scan|Found)/i.test(mainProseOnly);
+        const falseNoToolClaim = termConnected && /(?:cannot|can't|can’t|unable to|do not have|don't have|no)\s+(?:run|execute|access)?\s*(?:terminal|shell|command|web|tools?)|(?:not available to me|no terminal or web tools|let me (?:start by |call )?run_terminal_command)/i.test(mainProseOnly);
+        const emptyOrThinkOnly = !cleanAgentProse(mainProseOnly).trim();
+        const promisesAction = /\b(?:let me|i will|i'll|going to)\s+(?:check|scan|connect|run|fetch|inspect|open|use\s+(?:ss|nc|nmap|curl|web_fetch|browser_open|run_terminal_command))/i.test(mainProseOnly);
+        if (useAgentic && (looksFabricatedCmd || falseNoToolClaim || emptyOrThinkOnly || promisesAction) && toolRetryCount < 2 && step < maxSteps - 1) {
+          toolRetryCount++;
+          addTraceLine(emptyOrThinkOnly ? "⚠️ Model returned reasoning-only/empty output — requesting real <tool_call>..." : (falseNoToolClaim || promisesAction) ? "⚠️ Model omitted <tool_call> tag — enforcing real tool call..." : "⚠️ Blocked simulated [CMD]/scan prose — enforcing real tool execution...", "#fbbf24");
           historyMsgs.push({
             role: "user",
-            content: `[SYSTEM GUARD] You output simulated [CMD] or fake terminal output without calling any real tool. That is strictly forbidden. ${termConnected ? 'Emit ONE real <tool_call><name>run_terminal_command</name><arguments>{"command":"..."}</arguments></tool_call> right now to run the actual command.' : 'The Local Terminal Bridge is NOT connected, so you CANNOT run nmap/ping/shell commands. Do NOT invent outputs—tell the user to connect the Local Terminal Bridge (ws://127.0.0.1:8765) in the Terminal tab, and only answer from verified information in the prompt.'}`
+            content: `[SYSTEM GUARD] ${termConnected ? 'Native Terminal Bridge IS CONNECTED right now. You HAVE run_terminal_command, browser_open, and web_fetch. Do NOT output empty/thinking-only text or say what you will run—emit ONE real <tool_call><name>run_terminal_command</name><arguments>{"command":"..."}</arguments></tool_call> (or browser_open/web_fetch) right now!' : 'The Local Terminal Bridge is NOT connected, so you CANNOT run shell commands. Use web_fetch/browser_open or tell the user to connect ws://127.0.0.1:8765.'}`
           });
           continue;
         }
@@ -4037,6 +4631,9 @@ async function sendChat() {
         const totalSec = totalSecNum.toFixed(1);
         addTraceLine(`✅ Completed in ${formatDuration(totalSecNum)} (${step + 1} step(s), ${totalToolsRun} tool(s), ${rawReply.length} chars)`, "#4ade80");
         let finalClean = cleanAgentProse(reply) || reply;
+        if (!cleanAgentProse(mainProseOnly).trim()) {
+          finalClean = (finalClean ? finalClean + "\n\n" : "") + "> ⚠️ Model produced reasoning without a final answer or tool call. Try switching to a tool-capable model (e.g. `groq`, `gemini`, or `nvidia_nim`).";
+        }
         if (useAgentic && totalToolsRun === 0 && looksFabricatedCmd) {
           finalClean = `> ⚠️ **Notice:** No real host terminal command was executed (\`run_terminal_command\` was not called by the model). ${termConnected ? "The model simulated `[CMD]` output instead of emitting a `<tool_call>`." : "Connect the **Local Terminal Bridge** (`ws://127.0.0.1:8765`) in the Terminal tab so OMNIFORGE can run real `nmap`, `curl`, and shell commands."}\n\n` + finalClean;
         }
@@ -4053,17 +4650,19 @@ async function sendChat() {
       let completionSummary = "";
 
       for (const tc of toolCalls) {
+        if (chatStopRequested || myRunToken !== activeRunToken) break;
         totalToolsRun++;
-        const VALID_TOOLS = ["list_files","read_file","write_to_file","replace_in_file","search_files","open_file_preview","read_pdf_text","create_pdf","edit_pdf","run_terminal_command","fs_list","fs_read","fs_write","browser_open","pc_system_info","web_fetch","mcp_call","attempt_completion"];
+        const VALID_TOOLS = ["list_files","read_file","write_to_file","replace_in_file","batch_replace_in_folder","delete_path","search_files","open_file_preview","read_pdf_text","create_pdf","edit_pdf","run_terminal_command","fs_list","fs_read","fs_write","fs_replace","fs_batch_replace","fs_search","fs_delete","browser_open","pc_system_info","web_fetch","mcp_call","attempt_completion"];
         const isUnknown = !VALID_TOOLS.includes(tc.name);
         if ((tc.name === "read_file" || tc.name === "fs_read") && tc.args?.path) filesExplored.add(tc.args.path);
-        if ((tc.name === "write_to_file" || tc.name === "replace_in_file" || tc.name === "fs_write") && tc.args?.path) filesEdited.add(tc.args.path);
+        if ((tc.name === "write_to_file" || tc.name === "replace_in_file" || tc.name === "batch_replace_in_folder" || tc.name === "fs_write" || tc.name === "fs_replace" || tc.name === "fs_batch_replace") && tc.args?.path) filesEdited.add(tc.args.path);
         if (tc.name === "run_terminal_command" && tc.args?.command) commandsRun.push(tc.args.command);
 
         const actionLabel =
           (tc.name === "read_file" || tc.name === "fs_read") ? `Analyzed ${tc.args?.path || "file"}` :
-          (tc.name === "write_to_file" || tc.name === "replace_in_file" || tc.name === "fs_write") ? `Edited ${tc.args?.path || "file"}` :
-          tc.name === "search_files" ? `Searched "${tc.args?.pattern || ""}"` :
+          (tc.name === "write_to_file" || tc.name === "replace_in_file" || tc.name === "batch_replace_in_folder" || tc.name === "fs_write" || tc.name === "fs_replace" || tc.name === "fs_batch_replace") ? `Edited ${tc.args?.path || "file"}` :
+          (tc.name === "delete_path" || tc.name === "fs_delete") ? `Deleted ${tc.args?.path || "path"}` :
+          (tc.name === "search_files" || tc.name === "fs_search") ? `Searched "${tc.args?.pattern || tc.args?.query || ""}"` :
           tc.name === "list_files" || tc.name === "fs_list" ? `Explored ${tc.args?.path || "workspace"}` :
           tc.name === "run_terminal_command" ? `Ran ${String(tc.args?.command || "").slice(0, 70)}` :
           tc.name === "web_fetch" ? `Fetched ${String(tc.args?.url || "").slice(0, 70)}` :
@@ -4121,6 +4720,11 @@ async function sendChat() {
   } catch (err) {
     clearInterval(timerId);
     const totalSecNum = (performance.now() - tStart) / 1000;
+    if (rollbackInProgress || myRunToken !== activeRunToken) {
+      progressCard.remove();
+      rollbackInProgress = false;
+      return;
+    }
     if (chatStopRequested || err?.name === "AbortError") {
       const partialTxt = (livePreviewEl?.textContent || "").trim();
       if (partialTxt) {

@@ -113,7 +113,7 @@
           <span class="metric-lbl">Zero-key cloud + 100% offline Ollama / vLLM / CUDA tuning</span>
         </div>
         <div class="metric-box">
-          <span class="metric-val">112 Backend Tests</span>
+          <span class="metric-val">215+ Backend Tests</span>
           <span class="metric-lbl">Pytest suite spanning 4 isolated monorepo packages</span>
         </div>
         <div class="metric-box">
@@ -137,17 +137,17 @@
         <div class="bp-grid">
           <div>
             <div class="bp-pane" id="bp-studio">
-              <h2>OMNIFORGE Live Web Studio (`/studio/`)</h2>
+              <h2>OMNIFORGE Live Web Studio (<code>/studio/</code>)</h2>
               <p>
                 A full zero-install autonomous coding &amp; security workbench running directly in your browser.
-                Supports zero-key cloud models, local Ollama GPUs, split Monaco-style editing, rollback, context compaction, and WebSocket terminal bridging.
+                Supports zero-key cloud models, dynamic active-model sync, local Ollama GPUs, split Monaco-style editing, instant rollback, talk-to-write dictation, and WebSocket terminal bridging.
               </p>
               <ul class="spotlight-points">
-                <li>Multi-format `&lt;tool_call&gt;` parser + simulated `[CMD]` hallucination blocker</li>
-                <li>Live progress trace (`Worked for Xs · steps · tools`) + abort controller</li>
+                <li>Multi-format <code>&lt;tool_call&gt;</code> parser + simulated <code>[CMD]</code> hallucination blocker</li>
+                <li>Live progress trace (<code>Worked for Xs · steps · tools</code>) + abort controller</li>
               </ul>
               <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1.15rem;">
-                <a href="studio/index.html" class="btn btn-primary btn-sm">Open `/studio/` Instance →</a>
+                <a href="studio/index.html" class="btn btn-primary btn-sm">Open <code>/studio/</code> Instance →</a>
                 <a href="steps.html" class="btn btn-ghost btn-sm">Walk Through Execution Steps</a>
               </div>
             </div>
@@ -172,8 +172,8 @@
                 Built like an application security engineer: untrusted model output and workspace paths pass through deterministic verification before touching disk or OS shells.
               </p>
               <ul class="spotlight-points">
-                <li>`FilesystemGuard`: canonical root path jailing preventing `../` &amp; symlink escapes</li>
-                <li>`CommandRiskClassifier` (Tiers 0–3) &amp; `SecretSanitizer` regex redaction</li>
+                <li><code>FilesystemGuard</code>: canonical root path jailing preventing <code>../</code> &amp; symlink escapes</li>
+                <li><code>CommandRiskClassifier</code> (Tiers 0–3) &amp; <code>SecretSanitizer</code> regex redaction</li>
               </ul>
               <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1.15rem;">
                 <a href="steps.html#risk-lab" class="btn btn-primary btn-sm">Test Risk Classifier Sandbox →</a>

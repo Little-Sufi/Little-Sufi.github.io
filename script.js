@@ -46,8 +46,8 @@
   const RECRUITER_BRIEF = [
     "Amar Sufiyan — AI Systems, Full-Stack & Application Security Architect",
     "Site: https://little-sufi.pages.dev | Live Studio: https://little-sufi.pages.dev/studio/",
-    "LinkedIn: https://www.linkedin.com/in/amarsufiyankc",
-    "Flagship Build: OMNIFORGE Studio — 12-agent swarm engine, 20+ AI adapters, 4-tier command risk sandbox, 112 Pytest tests, & ~25 MB Tauri 2 + Rust desktop app."
+    "GitHub: https://github.com/Little-Sufi | LinkedIn: https://www.linkedin.com/in/amarsufiyankc",
+    "Flagship Build: OMNIFORGE Studio — 12-agent swarm engine, 20+ AI adapters with dynamic model sync, 4-tier command risk sandbox, 215+ Pytest tests, Mobile Remote Control, & ~25 MB Tauri 2 + Rust desktop app."
   ].join("\n");
 
   copyBriefBtns.forEach((btn) => {
