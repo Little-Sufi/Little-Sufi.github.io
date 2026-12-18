@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Engineering Work &amp; Case Studies — Amar Sufiyan (Little-sufi.dev)</title>
-  <meta name="description" content="Selected AI systems, AppSec guardrails, MCP subsystems, and full-stack software engineered by Amar Sufiyan." />
+  <title>All Crucial Systems &amp; Architecture Deep-Dives — Amar Sufiyan KC (Little-sufi.dev)</title>
+  <meta name="description" content="Detailed engineering specifications, security controls, and live workbenches for OMNIFORGE, SecLoop, SOCPulse, ESP32-R3X, VICTOR, and Security Research Vaults." />
   <link rel="canonical" href="https://little-sufi.pages.dev/projects.html" />
-  <meta property="og:title" content="Engineering Work &amp; Case Studies — Amar Sufiyan" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self';" />
+  <meta property="og:title" content="All Crucial Systems &amp; Architecture Deep-Dives — Amar Sufiyan KC" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <link rel="icon" href="assets/omniforge-logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +24,7 @@
         <img src="assets/omniforge-logo.svg" alt="OMNIFORGE Logo" />
         <span>
           <span>little-sufi<span class="accent">.dev</span></span>
-          <span class="brand-sub">Amar Sufiyan</span>
+          <span class="brand-sub">Amar Sufiyan KC</span>
         </span>
       </a>
 
@@ -33,7 +33,7 @@
         <a href="omniforge.html">OMNIFORGE</a>
         <a href="studio/index.html">Live Studio</a>
         <a href="steps.html">Build Steps</a>
-        <a href="projects.html" class="active">Work</a>
+        <a href="projects.html" class="active">All Systems</a>
         <a href="about.html">About Amar</a>
       </nav>
 
@@ -53,149 +53,238 @@
 
   <main>
     <section class="page-header container">
-      <div class="section-head row-between" style="margin-bottom:0;">
+      <div class="section-head row-between mb-0">
         <div>
-          <span class="section-eyebrow mono">SELECTED ENGINEERING WORK BY AMAR SUFIYAN</span>
-          <h1 class="page-title">Systems &amp; technical case studies.</h1>
-          <p class="hero-subtitle" style="margin-bottom:0;">
-            Filter across AI infrastructure, security sandboxing, full-stack workspaces, and protocol extensibility.
+          <span class="section-eyebrow mono">CRUCIAL REPOSITORIES &amp; ARCHITECTURE BY AMAR SUFIYAN KC</span>
+          <h1 class="page-title">Systems &amp; technical deep-dives.</h1>
+          <p class="hero-subtitle mb-0">
+            Detailed architecture across Autonomous AI IDEs, OWASP 2025 AppSec Pipelines, SIEM Triage, RF Hardware Firmware, Desktop AI Operators, and Security Playbooks.
           </p>
         </div>
 
         <div class="filter-tabs" role="tablist" aria-label="Filter projects">
-          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn active" data-filter="all" type="button">All Systems</button>
           <button class="filter-btn" data-filter="ai" type="button">AI Systems</button>
-          <button class="filter-btn" data-filter="security" type="button">Security</button>
+          <button class="filter-btn" data-filter="security" type="button">Security &amp; SIEM</button>
+          <button class="filter-btn" data-filter="hardware" type="button">Hardware &amp; Vaults</button>
           <button class="filter-btn" data-filter="fullstack" type="button">Full-Stack &amp; Desktop</button>
         </div>
       </div>
     </section>
 
-    <section class="section container" style="padding-top:1.5rem;">
+    <section class="section container pt-md">
       <div class="grid-2" id="projectsGrid">
+        <!-- 0: OMNIFORGE Studio -->
         <article class="card project-card" data-category="fullstack">
           <div class="project-top">
             <span class="tag tag-accent">Full-Stack &amp; Desktop</span>
-            <span class="mono muted">Flagship</span>
+            <span class="mono muted">OMNIFORGE Studio</span>
           </div>
           <h3>OMNIFORGE Studio (Web + Native Desktop)</h3>
           <p>
-            16-panel autonomous IDE pairing a Monaco code editor, 14-node workflow studio, live browser instance (<code>/studio/</code>), and a ~25 MB Tauri 2 + Rust + WebView2 desktop app.
+            16-panel autonomous coding &amp; security IDE pairing a Monaco editor, 14-node workflow canvas, live browser instance (<code>/studio/</code>), Mobile Remote Control, and a ~25 MB Tauri 2 + Rust + WebView2 desktop binary.
           </p>
+          <div class="arch-specs mono">
+            <span><strong>Core Loop:</strong> 12-agent swarm · 8-tier memory · talk-to-write + rollback</span>
+            <span><strong>Host Bridge:</strong> WebSocket OS terminal relay + File System / virtual workspace</span>
+          </div>
           <div class="tech-pills">
-            <span>TypeScript</span><span>React 18</span><span>Tauri 2</span><span>Rust</span>
+            <span>TypeScript</span><span>React 18</span><span>Tauri 2</span><span>Rust</span><span>215+ Tests</span>
           </div>
           <div class="project-links">
             <a href="studio/index.html">Launch Live Studio →</a>
-            <a href="#" data-case="0">Read Case Study ↗</a>
+            <a href="#" data-case="0">Read Architecture Deep-Dive ↗</a>
+            <a href="https://github.com/Little-Sufi/OMNIFORGE" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
         </article>
 
-        <article class="card project-card" data-category="ai">
-          <div class="project-top">
-            <span class="tag tag-accent">AI Systems</span>
-            <span class="mono muted">packages/ai-engine</span>
-          </div>
-          <h3>Universal AI Router &amp; Context Engine</h3>
-          <p>
-            Resilient model layer spanning 20+ cloud and local runtimes (Ollama, NVIDIA NIM, OpenRouter, Groq) with adaptive <code>num_ctx</code> sizing, CUDA OOM auto-retry, and Multi-Key Vault.
-          </p>
-          <div class="tech-pills">
-            <span>Python 3.11</span><span>FastAPI</span><span>Ollama</span><span>25 Pytest Tests</span>
-          </div>
-          <div class="project-links">
-            <a href="omniforge.html">Inspect Architecture →</a>
-            <a href="#" data-case="1">Read Case Study ↗</a>
-          </div>
-        </article>
-
-        <article class="card project-card" data-category="security">
-          <div class="project-top">
-            <span class="tag tag-green">Security Engineering</span>
-            <span class="mono muted">Execution Sandbox</span>
-          </div>
-          <h3>Defense-in-Depth Agent Guardrails</h3>
-          <p>
-            Canonical path jailing (<code>FilesystemGuard</code>), 4-tier shell gating (<code>CommandRiskClassifier</code>), regex secret redaction (<code>SecretSanitizer</code>), and zero-hallucination scan guards.
-          </p>
-          <div class="tech-pills">
-            <span>AppSec</span><span>Path Jailing</span><span>Audit Logs</span><span>Anti-Hallucination</span>
-          </div>
-          <div class="project-links">
-            <a href="steps.html#risk-lab">Try Live Risk Guard →</a>
-            <a href="#" data-case="2">Read Case Study ↗</a>
-          </div>
-        </article>
-
-        <article class="card project-card" data-category="ai">
-          <div class="project-top">
-            <span class="tag">MCP &amp; Orchestration</span>
-            <span class="mono muted">packages/connectors</span>
-          </div>
-          <h3>12-Agent Swarm &amp; MCP Connector Bus</h3>
-          <p>
-            Parallel, Hierarchical, Competitive, and Hybrid agent swarm topologies paired with <code>stdio</code> / <code>SSE</code> / <code>WS</code> Model Context Protocol clients and 24 service connectors.
-          </p>
-          <div class="tech-pills">
-            <span>WebSockets</span><span>MCP Protocol</span><span>Plugin Sandbox</span><span>Pytest Verified</span>
-          </div>
-          <div class="project-links">
-            <a href="omniforge.html">Explore Topologies →</a>
-            <a href="#" data-case="3">Read Case Study ↗</a>
-          </div>
-        </article>
-
-        <article class="card project-card" data-category="security">
-          <div class="project-top">
-            <span class="tag tag-green">Defensive Security / SIEM</span>
-            <span class="mono muted">SOCPulse</span>
-          </div>
-          <h3>SOCPulse — Live Host Telemetry &amp; SIEM Triage</h3>
-          <p>
-            Real-time Linux (<code>journalctl</code>, <code>auth.log</code>, <code>ss</code>) &amp; Windows Event Log collector with SQLite byte-offset memory, MITRE ATT&amp;CK correlation, XSS-safe HTML reports, AI SOC Analyst, and Splunk CIM export.
-          </p>
-          <div class="tech-pills">
-            <span>Python</span><span>SQLite</span><span>Splunk CIM</span><span>MITRE ATT&amp;CK</span><span>AI Analyst</span><span>6/6 Tests</span>
-          </div>
-          <div class="project-links">
-            <a href="https://little-sufi.github.io/SOCPulse/" target="_blank" rel="noopener">Open SOC Workbench →</a>
-            <a href="https://github.com/Little-Sufi/SOCPulse" target="_blank" rel="noopener">GitHub Repo ↗</a>
-          </div>
-        </article>
-
+        <!-- 1: SecLoop -->
         <article class="card project-card" data-category="security">
           <div class="project-top">
             <span class="tag tag-green">Offensive AppSec</span>
             <span class="mono muted">SecLoop</span>
           </div>
-          <h3>SecLoop — OWASP Top 10:2025 &amp; CVSS v3.1 Pipeline</h3>
+          <h3>SecLoop — OWASP Top 10:2025 &amp; Passive Posture Pipeline</h3>
           <p>
-            Differential XSS/SQLi/LFI/CORS scanners, unrestricted passive HTTP posture auditor, official FIRST.org CVSS v3.1 scoring, AI Security &amp; CLI Assistant, and checkpointed auto-resume.
+            Baseline-verified OWASP Top 10:2025 scanner paired with an unrestricted passive HTTP security posture auditor (<code>--posture</code>), soft-404 suppression, FIRST.org CVSS v3.1 scoring, and AI Security &amp; CLI Assistant.
           </p>
+          <div class="arch-specs mono">
+            <span><strong>Engine:</strong> Differential XSS/SQLi/LFI + HSTS/CSP/CORS/Cookie posture checks</span>
+            <span><strong>Interfaces:</strong> Browser Workbench + OMNIFORGE Bridge + Streamlit + CLI</span>
+          </div>
           <div class="tech-pills">
             <span>Python</span><span>OWASP 2025</span><span>CVSS v3.1</span><span>AI Assistant</span><span>7/7 E2E Tests</span>
           </div>
           <div class="project-links">
-            <a href="https://little-sufi.github.io/SecLoop/" target="_blank" rel="noopener">Open SecLoop Workbench →</a>
-            <a href="https://github.com/Little-Sufi/SecLoop" target="_blank" rel="noopener">GitHub Repo ↗</a>
+            <a href="https://little-sufi.github.io/SecLoop/" target="_blank" rel="noopener">Open SecLoop Workbench ↗</a>
+            <a href="#" data-case="5">Read Architecture Deep-Dive ↗</a>
+            <a href="https://github.com/Little-Sufi/SecLoop" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
         </article>
 
-        <article class="card project-card" data-category="fullstack">
+        <!-- 2: SOCPulse -->
+        <article class="card project-card" data-category="security">
+          <div class="project-top">
+            <span class="tag tag-green">Defensive Security / SIEM</span>
+            <span class="mono muted">SOCPulse</span>
+          </div>
+          <h3>SOCPulse — Live Host Telemetry, Watcher &amp; SIEM Triage</h3>
+          <p>
+            100%-local SIEM &amp; host collector parsing Linux (<code>journalctl</code>, <code>auth.log</code>, <code>ss</code>, <code>ps</code>), Windows Event JSONL (1102/4624/4625/4688/4720), UFW firewall drops, and web logs with SQLite byte-offset memory.
+          </p>
+          <div class="arch-specs mono">
+            <span><strong>Correlation:</strong> Brute-force-to-logon kill chains (T1110 → T1078) + Splunk CIM</span>
+            <span><strong>Security:</strong> XSS-escaped HTML reports · 0-FP benign filter · AI SOC Analyst</span>
+          </div>
+          <div class="tech-pills">
+            <span>Python</span><span>SQLite</span><span>Splunk CIM</span><span>MITRE ATT&amp;CK</span><span>AI Analyst</span><span>6/6 Tests</span>
+          </div>
+          <div class="project-links">
+            <a href="https://little-sufi.github.io/SOCPulse/" target="_blank" rel="noopener">Open SOC Workbench ↗</a>
+            <a href="#" data-case="4">Read Architecture Deep-Dive ↗</a>
+            <a href="https://github.com/Little-Sufi/SOCPulse" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- 3: ESP32-R3X -->
+        <article class="card project-card" data-category="hardware">
           <div class="project-top">
             <span class="tag tag-accent">Hardware &amp; RF Security</span>
             <span class="mono muted">ESP32-R3X</span>
           </div>
-          <h3>ESP32-R3X — Wireless &amp; RF Auditing Platform</h3>
+          <h3>ESP32-R3X — Dual-Mode Wireless &amp; RF Auditing Platform</h3>
           <p>
-            Dual-mode ESP32-S3 firmware unifying 802.11 PMKID/deauth detection, CC1101 Sub-GHz replay/jamming alerts, NRF24L01+, PN532 RFID/NFC, 500k CAN Bus, and BLE tracker detection.
+            Touchscreen ESP32-S3 firmware unifying authorized hardware auditing and real-time RF anomaly detection across Wi-Fi, BLE, Sub-GHz, NRF24, RFID/NFC, and Automotive CAN Bus — complete with USB Web Flasher and Companion PWA.
           </p>
+          <div class="arch-specs mono">
+            <span><strong>Radios:</strong> 802.11 PMKID/Deauth · CC1101 (300–928 MHz) · NRF24 MouseJack</span>
+            <span><strong>Defense:</strong> BLE skimmer &amp; AirTag tracker alerts · Sub-GHz jamming detector</span>
+          </div>
           <div class="tech-pills">
-            <span>Embedded C/C++</span><span>ESP32-S3</span><span>Web Flasher</span><span>52/52 Tests</span>
+            <span>Embedded C/C++</span><span>ESP32-S3</span><span>Web Flasher</span><span>500k CAN Bus</span><span>52/52 Tests</span>
           </div>
           <div class="project-links">
-            <a href="https://little-sufi.github.io/ESP32-R3X/" target="_blank" rel="noopener">Open ESP32-R3X Site →</a>
-            <a href="https://github.com/Little-Sufi/ESP32-R3X" target="_blank" rel="noopener">GitHub Repo ↗</a>
+            <a href="https://little-sufi.github.io/ESP32-R3X/" target="_blank" rel="noopener">Open ESP32-R3X Site ↗</a>
+            <a href="#" data-case="6">Read Architecture Deep-Dive ↗</a>
+            <a href="https://github.com/Little-Sufi/ESP32-R3X" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- 4: VICTOR -->
+        <article class="card project-card" data-category="ai">
+          <div class="project-top">
+            <span class="tag tag-accent">AI Operator &amp; MCP</span>
+            <span class="mono muted">victor</span>
+          </div>
+          <h3>VICTOR — Autonomous AI Companion &amp; Desktop Operator</h3>
+          <p>
+            Multi-tier AI assistant with zero-collision routing from Gemini Live bidirectional audio/vision to OpenAI and dynamic local Ollama model discovery — paired with real-time DSP voice control, PySide6 UI, and stdio MCP servers.
+          </p>
+          <div class="arch-specs mono">
+            <span><strong>MCP Servers:</strong> Standalone <code>security_posture</code> &amp; permission-gated <code>pc_manager</code></span>
+            <span><strong>Clients:</strong> Desktop PySide6 GUI + Node.js Android bridge + baseline audit checks</span>
+          </div>
+          <div class="tech-pills">
+            <span>Python</span><span>Gemini Live</span><span>Ollama</span><span>MCP Server</span><span>PySide6</span><span>195/195 Tests</span>
+          </div>
+          <div class="project-links">
+            <a href="https://little-sufi.github.io/victor/" target="_blank" rel="noopener">Open VICTOR Portal ↗</a>
+            <a href="#" data-case="7">Read Architecture Deep-Dive ↗</a>
+            <a href="https://github.com/Little-Sufi/victor" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- 5: OMNIFORGE Universal AI Router -->
+        <article class="card project-card" data-category="ai">
+          <div class="project-top">
+            <span class="tag tag-accent">AI Infrastructure</span>
+            <span class="mono muted">packages/ai-engine</span>
+          </div>
+          <h3>Universal AI Router &amp; Dynamic Model Engine</h3>
+          <p>
+            Resilient multi-provider inference layer spanning 20+ cloud and local runtimes (Ollama, NVIDIA NIM, OpenRouter, Groq, Gemini) with dynamic key-based active-model discovery, adaptive <code>num_ctx</code> sizing, and CUDA OOM auto-retry.
+          </p>
+          <div class="arch-specs mono">
+            <span><strong>Vault:</strong> Fernet-encrypted Multi-Key Vault + 7 deterministic routing strategies</span>
+            <span><strong>Parser:</strong> Multi-format tool-call extraction (XML / JSON / Qwen / GLM)</span>
+          </div>
+          <div class="tech-pills">
+            <span>Python 3.11</span><span>FastAPI</span><span>Ollama</span><span>Fernet Vault</span><span>25 Pytest Tests</span>
+          </div>
+          <div class="project-links">
+            <a href="omniforge.html">Inspect Monorepo Matrix →</a>
+            <a href="#" data-case="1">Read Architecture Deep-Dive ↗</a>
+          </div>
+        </article>
+
+        <!-- 6: OMNIFORGE Agent Guardrails -->
+        <article class="card project-card" data-category="security">
+          <div class="project-top">
+            <span class="tag tag-green">Security Engineering</span>
+            <span class="mono muted">Execution Sandbox</span>
+          </div>
+          <h3>Defense-in-Depth Agent Guardrails &amp; Anti-Hallucination</h3>
+          <p>
+            Application-security enforcement layer governing AI agent actions: canonical path jailing (<code>FilesystemGuard</code>), 4-tier shell gating (<code>CommandRiskClassifier</code>), regex <code>SecretSanitizer</code>, and simulated output blockers.
+          </p>
+          <div class="arch-specs mono">
+            <span><strong>Storage Hygiene:</strong> Redacts API keys, JWTs &amp; PATs before memory or log write</span>
+            <span><strong>Live Simulator:</strong> Interactive Tier 0–3 policy evaluator on /steps.html</span>
+          </div>
+          <div class="tech-pills">
+            <span>AppSec</span><span>Path Jailing</span><span>Risk Tiers 0–3</span><span>SecretSanitizer</span>
+          </div>
+          <div class="project-links">
+            <a href="steps.html#risk-lab">Try Live Risk Guard →</a>
+            <a href="#" data-case="2">Read Architecture Deep-Dive ↗</a>
+          </div>
+        </article>
+
+        <!-- 7: OMNIFORGE 12-Agent Swarm & MCP -->
+        <article class="card project-card" data-category="ai">
+          <div class="project-top">
+            <span class="tag">MCP &amp; Orchestration</span>
+            <span class="mono muted">packages/connectors</span>
+          </div>
+          <h3>12-Agent Swarm Bus &amp; MCP Protocol Ecosystem</h3>
+          <p>
+            Parallel, Hierarchical, Competitive, and Hybrid agent swarm topologies with concurrent file-lock coordination, 10-step autonomous self-repair loop, capability-gated Plugin SDK, and <code>stdio</code>/<code>SSE</code>/<code>WS</code> MCP connectors.
+          </p>
+          <div class="arch-specs mono">
+            <span><strong>Blueprints:</strong> 24 Cloud/DevOps/DB service connectors + plugin sandboxing</span>
+            <span><strong>Verification:</strong> 66 agent-engine + 12 connector + 9 plugin Pytest tests</span>
+          </div>
+          <div class="tech-pills">
+            <span>WebSockets</span><span>MCP Protocol</span><span>Plugin Sandbox</span><span>FileLocks</span>
+          </div>
+          <div class="project-links">
+            <a href="omniforge.html">Explore Topologies →</a>
+            <a href="#" data-case="3">Read Architecture Deep-Dive ↗</a>
+          </div>
+        </article>
+
+        <!-- 8: Security Research & Lab Vaults -->
+        <article class="card project-card" data-category="hardware">
+          <div class="project-top">
+            <span class="tag tag-green">Playbooks &amp; Labs</span>
+            <span class="mono muted">CEH · CPENT · Kali</span>
+          </div>
+          <h3>Security Engineering Vaults (CEH-v13 · CPENT · Kali Handbook)</h3>
+          <p>
+            Three verified offensive &amp; DFIR research repositories published as clean searchable web handbooks: interactive 21-module CEH v13 study tracker, 79 syntax-verified Python scripts, double-pivoting/AD manuals, and 12-domain tooling playbooks.
+          </p>
+          <div class="arch-specs mono">
+            <span><strong>CEH-v13:</strong> 21-module tracker + 79 AST-verified Python offensive scripts</span>
+            <span><strong>CPENT &amp; Kali:</strong> Kerberos/AD attacks, binary/IoT manuals &amp; 12 DFIR domains</span>
+          </div>
+          <div class="tech-pills">
+            <span>79 Python Scripts</span><span>Active Directory</span><span>Binary/IoT</span><span>DFIR</span><span>0 Broken Links</span>
+          </div>
+          <div class="project-links">
+            <a href="https://little-sufi.github.io/CEH-v13/" target="_blank" rel="noopener">CEH-v13 ↗</a>
+            <a href="https://little-sufi.github.io/CPENT-iLabs/" target="_blank" rel="noopener">CPENT-iLabs ↗</a>
+            <a href="https://little-sufi.github.io/Kali-Linux-Tools-Handbook/" target="_blank" rel="noopener">Kali Handbook ↗</a>
+            <a href="#" data-case="8">Read Deep-Dive ↗</a>
           </div>
         </article>
       </div>
@@ -203,13 +292,13 @@
   </main>
 
   <footer class="footer container">
-    <p class="mono muted">© <span id="yearSpan"></span> Amar Sufiyan · <a href="https://little-sufi.pages.dev" class="accent">little-sufi.dev</a> · <a href="https://www.linkedin.com/in/amarsufiyankc" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+    <p class="mono muted">© <span id="yearSpan"></span> Amar Sufiyan KC · <a href="https://little-sufi.pages.dev" class="accent">little-sufi.dev</a> · <a href="https://github.com/Little-Sufi" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://www.linkedin.com/in/amarsufiyankc" target="_blank" rel="noopener">LinkedIn ↗</a></p>
     <div class="footer-links mono muted">
       <a href="index.html">Overview</a>
       <a href="omniforge.html">OMNIFORGE</a>
       <a href="studio/index.html">Live Studio</a>
       <a href="steps.html">Build Steps</a>
-      <a href="projects.html">Work</a>
+      <a href="projects.html">All Systems</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
     </div>
@@ -222,7 +311,7 @@
         <span class="mono muted" id="modalMeta"></span>
         <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close">✕</button>
       </div>
-      <h2 id="modalTitle" style="margin-top:0;"></h2>
+      <h2 id="modalTitle" class="modal-h"></h2>
       <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
@@ -230,7 +319,7 @@
   <!-- Command Palette -->
   <div class="modal-backdrop" id="cmdModal" hidden>
     <div class="cmd-dialog card" role="dialog" aria-modal="true" aria-label="Quick Navigation">
-      <input id="cmdInput" class="cmd-input" type="text" placeholder="Jump to any page, LinkedIn, or Live Studio..." autocomplete="off" />
+      <input id="cmdInput" class="cmd-input" type="text" placeholder="Jump to any system, live workbench, LinkedIn, or GitHub..." autocomplete="off" />
       <ul class="cmd-list" id="cmdList"></ul>
     </div>
   </div>

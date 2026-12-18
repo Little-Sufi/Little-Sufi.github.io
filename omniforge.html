@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://little-sufi.pages.dev/omniforge.html" />
   <meta property="og:title" content="OMNIFORGE Architecture &amp; Live Instance — Amar Sufiyan" />
   <meta property="og:description" content="Test the live OMNIFORGE Web Studio instance and inspect its 12-agent swarm and security sandbox architecture." />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <link rel="icon" href="assets/omniforge-logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,7 +66,7 @@
     </section>
 
     <!-- Live Embedded OMNIFORGE Web Studio Instance -->
-    <section class="section container" style="padding-top:1rem;">
+    <section class="section container pt-sm">
       <div class="section-head row-between">
         <div>
           <span class="section-eyebrow mono">SEPARATE WEB INTERFACE INSTANCE</span>
@@ -93,8 +93,8 @@
     <section class="section container">
       <div class="card">
         <span class="section-eyebrow mono">INTERACTIVE ORCHESTRATION INSPECTOR</span>
-        <h2 style="margin:0 0 0.35rem;">Explore OMNIFORGE’s 4 Swarm Execution Topologies</h2>
-        <p class="muted" style="margin:0;">Select a topology below to see how 12 specialized agent roles coordinate with concurrent file locks:</p>
+        <h2 class="h-sub-tight">Explore OMNIFORGE’s 4 Swarm Execution Topologies</h2>
+        <p class="muted m-0">Select a topology below to see how 12 specialized agent roles coordinate with concurrent file locks:</p>
 
         <div class="swarm-grid" role="tablist" aria-label="Swarm Modes">
           <button type="button" class="swarm-btn active" data-swarm="parallel">
@@ -117,7 +117,7 @@
 
         <div class="swarm-stage">
           <div class="swarm-nodes" id="swarmNodes"></div>
-          <p class="muted" id="swarmDesc" style="margin:0;font-size:0.92rem;"></p>
+          <p class="muted lead-sm" id="swarmDesc"></p>
         </div>
       </div>
     </section>

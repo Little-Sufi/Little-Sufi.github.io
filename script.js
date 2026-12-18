@@ -44,10 +44,10 @@
   // Copy Engineering Summary
   const copyBriefBtns = document.querySelectorAll("[data-copy-brief]");
   const RECRUITER_BRIEF = [
-    "Amar Sufiyan — AI Systems, Full-Stack & Application Security Architect",
-    "Site: https://little-sufi.pages.dev | Live Studio: https://little-sufi.pages.dev/studio/",
+    "Amar Sufiyan KC (@Little-Sufi) — Cybersecurity Specialist & Autonomous AI Systems Architect",
+    "Portfolio: https://little-sufi.pages.dev | Studio: https://little-sufi.pages.dev/studio/",
     "GitHub: https://github.com/Little-Sufi | LinkedIn: https://www.linkedin.com/in/amarsufiyankc",
-    "Flagship Build: OMNIFORGE Studio — 12-agent swarm engine, 20+ AI adapters with dynamic model sync, 4-tier command risk sandbox, 215+ Pytest tests, Mobile Remote Control, & ~25 MB Tauri 2 + Rust desktop app."
+    "Core Systems: OMNIFORGE (12-agent IDE & ~25 MB Tauri desktop, 215+ tests), SecLoop (OWASP 2025 + --posture + AI Assistant, 7/7 E2E), SOCPulse (SIEM + SQLite Watcher + AI Analyst, 6/6 tests), ESP32-R3X (RF/Wireless, 52/52 tests), VICTOR (Gemini Live + Ollama + MCP, 195/195 tests)."
   ].join("\n");
 
   copyBriefBtns.forEach((btn) => {
@@ -90,7 +90,7 @@
     const renderSwarm = (mode) => {
       const data = SWARM_MODES[mode];
       if (!data) return;
-      swarmNodesEl.innerHTML = "";
+      swarmNodesEl.replaceChildren();
       data.nodes.forEach((label, idx) => {
         const span = document.createElement("span");
         span.className = "swarm-node";
@@ -183,7 +183,13 @@
   if (riskInput && riskCheckBtn && riskResult) {
     const evaluate = () => {
       const res = classifyCommand(riskInput.value);
-      riskResult.innerHTML = `<span class="${res.cls}">${res.badge}</span><p style="margin:0.55rem 0 0;color:#cbd5e1;">${res.detail}</p>`;
+      const badgeEl = document.createElement("span");
+      badgeEl.className = res.cls;
+      badgeEl.textContent = res.badge;
+      const pEl = document.createElement("p");
+      pEl.className = "risk-detail";
+      pEl.textContent = res.detail;
+      riskResult.replaceChildren(badgeEl, pEl);
     };
     riskCheckBtn.addEventListener("click", evaluate);
     riskInput.addEventListener("keydown", (e) => { if (e.key === "Enter") evaluate(); });
@@ -211,55 +217,131 @@
     });
   }
 
-  // Engineering Case Study Modal (projects.html)
+  // Structured Engineering Case Studies (zero raw HTML interpolation -> DOM XSS free)
   const CASE_STUDIES = [
     {
       meta: "FLAGSHIP ECOSYSTEM · PYTHON / TYPESCRIPT / RUST",
       title: "OMNIFORGE Studio — Autonomous AI IDE & Swarm Platform",
-      body: `
-        <p><strong>Created by Amar Sufiyan:</strong> Designed from first principles to remove cloud vendor lock-in, Electron bloat, and unverified LLM shell hallucinations.</p>
-        <ul>
-          <li><strong>Architecture:</strong> Decoupled FastAPI/WebSocket backend, 12-agent swarm bus, 20+ universal model adapters (cloud &amp; local Ollama/vLLM), and 8-tier persistent memory.</li>
-          <li><strong>Native Desktop:</strong> Built with Tauri 2 + Rust + WebView2 + PyInstaller sidecar (~25 MB compressed), keeping RAM footprint low compared to ~200 MB Electron installers.</li>
-          <li><strong>Live Web Instance:</strong> Standalone browser IDE running right on this site at <a href="studio/index.html" class="accent">/studio/</a>.</li>
-        </ul>
-      `
+      lead: "Designed from first principles by Amar Sufiyan KC to eliminate cloud vendor lock-in, Electron bloat, and unverified LLM shell claims.",
+      points: [
+        "Decoupled FastAPI/WebSocket backend, 12-agent swarm bus, 20+ universal model adapters, dynamic key-based model filtering, and 8-tier persistent memory.",
+        "Native ~25 MB desktop build via Tauri 2 + Rust + WebView2 + PyInstaller sidecar with Mobile Remote Control over LAN or quick tunnels.",
+        "Full browser studio (/studio/) featuring Monaco-style editing, talk-to-write voice input, file attachments, instant rollback, and Local Terminal Bridge."
+      ],
+      links: [
+        { label: "Launch Live Studio →", href: "studio/index.html" },
+        { label: "GitHub Repo ↗", href: "https://github.com/Little-Sufi/OMNIFORGE", ext: true }
+      ]
     },
     {
       meta: "AI ENGINE · MULTI-PROVIDER ROUTING & OOM RECOVERY",
       title: "@omniforge/ai-engine — Resilient Model Routing & Context Management",
-      body: `
-        <p><strong>Engineering Focus:</strong> Seamless failover and hardware-adaptive context tuning across 20+ free/BYO-key providers and local GPUs.</p>
-        <ul>
-          <li><strong>Adaptive Context Windows:</strong> Tunes <code>num_ctx</code> dynamically per local model architecture and automatically recovers from CUDA out-of-memory errors.</li>
-          <li><strong>Anti-Hallucination &amp; Multi-Format Parser:</strong> Parses XML/JSON/Qwen tool-call schemas cleanly and intercepts simulated terminal logs before reaching users.</li>
-          <li><strong>Verified Coverage:</strong> Backed by 25 automated Pytest tests across adapters, key vaults, and routing strategies.</li>
-        </ul>
-      `
+      lead: "Seamless failover, dynamic active-model sync, and hardware-adaptive context tuning across 20+ cloud/local runtimes.",
+      points: [
+        "Dynamically queries attached API keys and local Ollama/vLLM endpoints to list only active models (preventing discontinued 404/410 model errors).",
+        "Adaptive num_ctx sizing and automatic recovery from CUDA out-of-memory errors on consumer GPUs.",
+        "Multi-format tool-call parser (XML, Qwen <arg_key>, JSON, <function>) backed by 25 Pytest unit tests."
+      ],
+      links: [
+        { label: "Inspect Monorepo Matrix →", href: "omniforge.html" }
+      ]
     },
     {
       meta: "SECURITY ARCHITECTURE · DEFENSE-IN-DEPTH",
       title: "Execution Sandbox — Path Jailing, Risk Tiers & Secret Hygiene",
-      body: `
-        <p><strong>Engineering Focus:</strong> Enabling autonomous agent tool execution and authorized security lab workflows safely.</p>
-        <ul>
-          <li><strong>FilesystemGuard:</strong> Canonical root validation preventing symlink escapes, null-byte poisoning, and directory traversal.</li>
-          <li><strong>CommandRiskClassifier (Tiers 0–3):</strong> Separates read-only commands, safe builds, monitored tooling, and destructive actions blocked without approval.</li>
-          <li><strong>SecretSanitizer:</strong> Redacts API tokens, JWTs, and database URIs automatically prior to memory or disk storage.</li>
-        </ul>
-      `
+      lead: "Treats all LLM output as untrusted input through deterministic OS and filesystem enforcement.",
+      points: [
+        "FilesystemGuard: canonical root path resolution rejecting ../ traversals, symlink escapes, and null-byte poisoning.",
+        "CommandRiskClassifier (Tiers 0–3): separates auto-approved read-only inspection from builds, monitored tooling, and dangerous commands.",
+        "SecretSanitizer: strips API keys, JWTs, PATs, and database URIs prior to logging or memory storage."
+      ],
+      links: [
+        { label: "Test Interactive Risk Sandbox →", href: "steps.html#risk-lab" }
+      ]
     },
     {
       meta: "CONNECTORS & MCP · EXTENSIBILITY",
       title: "@omniforge/connectors & @omniforge/plugins — MCP Protocol Subsystem",
-      body: `
-        <p><strong>Engineering Focus:</strong> Standardizing agent integrations cleanly across external tools and sandboxed extensions.</p>
-        <ul>
-          <li>Supports <code>stdio</code>, <code>SSE</code>, and <code>WebSocket</code> Model Context Protocol (MCP) transports.</li>
-          <li>24 production connector blueprints across Cloud, DevOps, Databases, and developer productivity.</li>
-          <li>Isolated plugin capability grants separating Filesystem, Network, and Terminal permissions (tested via Pytest).</li>
-        </ul>
-      `
+      lead: "Standardized tool integration across Model Context Protocol transports and capability-gated plugins.",
+      points: [
+        "Supports stdio, Server-Sent Events (SSE), and WebSocket MCP client and server transports.",
+        "24 connector blueprints covering Cloud, DevOps, Databases, and developer tooling.",
+        "Isolated plugin permission boundaries separating Filesystem, Network, and Terminal scopes."
+      ],
+      links: [
+        { label: "Explore Swarm & MCP Topologies →", href: "omniforge.html" }
+      ]
+    },
+    {
+      meta: "DEFENSIVE SECURITY · SIEM & HOST TELEMETRY",
+      title: "SOCPulse — Host Telemetry, Continuous FolderMonitor & Splunk CIM Engine",
+      lead: "100%-local SOC detection engineering pipeline built to eliminate duplicate re-alerts and false positives.",
+      points: [
+        "Collects live Linux journalctl, /var/log/auth.log, ss sockets, ps processes plus multi-file Windows Event JSONL (Event IDs 1102/4624/4625/4688/4720), UFW drops, and web access logs.",
+        "SQLite-backed FolderMonitor tracks byte offsets per file so repeated scan cycles never duplicate historical alerts; correlates brute-force bursts to successful logons (T1110 → T1078).",
+        "HTML-escapes all report fields (reporter.py & web UI) to block log-borne XSS, exports Splunk CIM JSON, and integrates an AI SOC Analyst & Command Assistant (6/6 Pytest tests passing)."
+      ],
+      links: [
+        { label: "Open SOCPulse Workbench ↗", href: "https://little-sufi.github.io/SOCPulse/", ext: true },
+        { label: "GitHub Repo ↗", href: "https://github.com/Little-Sufi/SOCPulse", ext: true }
+      ]
+    },
+    {
+      meta: "OFFENSIVE APPSEC · OWASP TOP 10:2025 & CVSS v3.1",
+      title: "SecLoop — Verification Pipeline & Unrestricted Passive Posture Auditor",
+      lead: "Replaces noisy vulnerability guesswork with differential baseline verification and safe unrestricted posture auditing.",
+      points: [
+        "Unrestricted passive HTTP posture auditor (--posture & Web Workbench) inspects HSTS, CSP, Clickjacking (X-Frame-Options / frame-ancestors), nosniff, Referrer-Policy, CORS, cookies & secret exposure across any public domain.",
+        "Eliminates soft-404 HTML false positives and broad DB keyword misdetections in A01–A10 scans; includes OMNIFORGE Local Bridge fallback when browser CORS blocks direct fetches.",
+        "Computes exact FIRST.org CVSS v3.1 base scores/vectors and integrates a multi-provider AI Security & CLI Command Assistant (7/7 E2E tests passing)."
+      ],
+      links: [
+        { label: "Open SecLoop Workbench ↗", href: "https://little-sufi.github.io/SecLoop/", ext: true },
+        { label: "GitHub Repo ↗", href: "https://github.com/Little-Sufi/SecLoop", ext: true }
+      ]
+    },
+    {
+      meta: "HARDWARE & WIRELESS SECURITY · EMBEDDED C/C++",
+      title: "ESP32-R3X — Multi-Band Wireless, RF & Automotive Security Platform",
+      lead: "Touchscreen ESP32-S3 platform unifying authorized RF assessment with real-time defensive wireless monitoring.",
+      points: [
+        "Multi-radio coverage: 802.11 Wi-Fi (PMKID & Deauth detection), CC1101 Sub-GHz (300–928 MHz replay & jamming alerts), NRF24L01+ ESB/MouseJack, BLE 5.0 (skimmer & AirTag tracker alerts), PN532 RFID/NFC, and 500k CAN Bus.",
+        "Zero-setup deployment via a browser USB Web Flasher and Bluetooth/SoftAP Companion PWA.",
+        "Validated across 52 automated hardware and subsystem checks covering Wi-Fi, NRF, BLE, Sub-GHz, IR, RFID, and GPS."
+      ],
+      links: [
+        { label: "Open ESP32-R3X Site ↗", href: "https://little-sufi.github.io/ESP32-R3X/", ext: true },
+        { label: "GitHub Repo ↗", href: "https://github.com/Little-Sufi/ESP32-R3X", ext: true }
+      ]
+    },
+    {
+      meta: "AUTONOMOUS OPERATOR · VOICE/VISION AI & STDIO MCP",
+      title: "VICTOR — Multi-Tier AI Companion & Permission-Gated Operator",
+      lead: "Virtual Intelligence Created to Outsmart Reality — low-latency failover across cloud multimodal audio/vision and local LLMs.",
+      points: [
+        "Zero-collision provider failover from Gemini Live bidirectional audio/vision to OpenAI and dynamic local Ollama model discovery.",
+        "Standalone stdio MCP servers (security_posture and pc_manager) with permission-gated OS execution, DSP voice pipeline, PySide6 desktop GUI, and Android bridge.",
+        "Verified across 195 passing automated Pytest tests with zero syntax errors."
+      ],
+      links: [
+        { label: "Open VICTOR Portal ↗", href: "https://little-sufi.github.io/victor/", ext: true },
+        { label: "GitHub Repo ↗", href: "https://github.com/Little-Sufi/victor", ext: true }
+      ]
+    },
+    {
+      meta: "SECURITY RESEARCH · CURRICULUM & LAB MANUALS",
+      title: "Security Engineering Vaults (CEH-v13 · CPENT-iLabs · Kali Handbook)",
+      lead: "Structured offensive & defensive reference portals backed by syntax-verified scripts and zero broken documentation links.",
+      points: [
+        "CEH-v13: Interactive 21-module ethical hacking study tracker paired with 79 syntax-verified Python security lab scripts.",
+        "CPENT-iLabs: Hands-on operational manuals for double-pivoting, Active Directory Kerberos exploitation, binary analysis, and IoT assessments.",
+        "Kali Linux Tools Handbook: 12-domain field reference covering Reconnaissance, Web/DB Testing, Wireless, Post-Exploitation, and DFIR."
+      ],
+      links: [
+        { label: "CEH-v13 Portal ↗", href: "https://little-sufi.github.io/CEH-v13/", ext: true },
+        { label: "CPENT-iLabs ↗", href: "https://little-sufi.github.io/CPENT-iLabs/", ext: true },
+        { label: "Kali Handbook ↗", href: "https://little-sufi.github.io/Kali-Linux-Tools-Handbook/", ext: true }
+      ]
     }
   ];
 
@@ -274,7 +356,28 @@
     if (!item || !caseModal) return;
     modalMeta.textContent = item.meta;
     modalTitle.textContent = item.title;
-    modalBody.innerHTML = item.body;
+    const pLead = document.createElement("p");
+    pLead.textContent = item.lead;
+    const ul = document.createElement("ul");
+    item.points.forEach((pt) => {
+      const li = document.createElement("li");
+      li.textContent = pt;
+      ul.appendChild(li);
+    });
+    const linkRow = document.createElement("div");
+    linkRow.className = "row-gap";
+    item.links.forEach((lk, i) => {
+      const a = document.createElement("a");
+      a.href = lk.href;
+      a.textContent = lk.label;
+      a.className = i === 0 ? "btn btn-primary btn-sm" : "btn btn-ghost btn-sm";
+      if (lk.ext) {
+        a.target = "_blank";
+        a.rel = "noopener";
+      }
+      linkRow.appendChild(a);
+    });
+    modalBody.replaceChildren(pLead, ul, linkRow);
     caseModal.hidden = false;
   };
   const closeCase = () => { if (caseModal) caseModal.hidden = true; };
@@ -301,13 +404,13 @@
         const role = pill.dataset.role || pill.textContent.trim();
         if (roleHiddenInput) roleHiddenInput.value = role;
         if (msgInput && !msgInput.value.trim()) {
-          msgInput.value = `Hi Amar — reaching out regarding a ${role} opportunity. Checked out little-sufi.dev and OMNIFORGE Studio and would love to connect.`;
+          msgInput.value = `Hi Amar — reaching out regarding a ${role} opportunity. Checked out little-sufi.dev and would love to connect.`;
         }
       });
     });
   }
 
-  // Contact form handler: validates & copies formatted inquiry for LinkedIn/direct send
+  // Contact form handler: safe DOM rendering without innerHTML interpolation
   const contactForm = document.getElementById("contactForm");
   const formStatus = document.getElementById("formStatus");
   if (contactForm && formStatus) {
@@ -323,13 +426,19 @@
         return;
       }
 
-      const formattedMsg = `Technical Inquiry for Amar Sufiyan (little-sufi.dev)\nFrom: ${name} <${email}>\n\n${message}`;
+      const formattedMsg = `Technical Inquiry for Amar Sufiyan KC (little-sufi.dev)\nFrom: ${name} <${email}>\n\n${message}`;
+      const liLink = document.createElement("a");
+      liLink.href = "https://www.linkedin.com/in/amarsufiyankc";
+      liLink.target = "_blank";
+      liLink.rel = "noopener";
+      liLink.className = "accent";
+      liLink.textContent = "LinkedIn (amarsufiyankc) ↗";
       try {
         await navigator.clipboard.writeText(formattedMsg);
-        formStatus.innerHTML = 'Message copied to clipboard. Send directly to Amar on <a href="https://www.linkedin.com/in/amarsufiyankc" target="_blank" rel="noopener" class="accent">LinkedIn (amarsufiyankc) ↗</a>.';
+        formStatus.replaceChildren("Message copied to clipboard. Send directly to Amar on ", liLink, ".");
         formStatus.className = "form-status ok";
       } catch {
-        formStatus.innerHTML = 'Connect directly with Amar on <a href="https://www.linkedin.com/in/amarsufiyankc" target="_blank" rel="noopener" class="accent">linkedin.com/in/amarsufiyankc ↗</a>.';
+        formStatus.replaceChildren("Connect directly with Amar on ", liLink, ".");
         formStatus.className = "form-status ok";
       }
     });
@@ -342,14 +451,19 @@
   const cmdList = document.getElementById("cmdList");
 
   const COMMANDS = [
-    { label: "Home · Amar Sufiyan Showcase", hint: "index.html", run: () => { window.location.href = "index.html"; } },
+    { label: "Home · Amar Sufiyan KC Portfolio Hub", hint: "index.html", run: () => { window.location.href = "index.html"; } },
+    { label: "All 9 Systems & Architecture Deep-Dives", hint: "projects.html", run: () => { window.location.href = "projects.html"; } },
     { label: "OMNIFORGE Architecture & Swarm", hint: "omniforge.html", run: () => { window.location.href = "omniforge.html"; } },
     { label: "Launch Live OMNIFORGE Web Studio", hint: "studio/", run: () => { window.location.href = "studio/index.html"; } },
     { label: "Build Steps & Risk Guard Sandbox", hint: "steps.html", run: () => { window.location.href = "steps.html"; } },
-    { label: "Engineering Work & Case Studies", hint: "projects.html", run: () => { window.location.href = "projects.html"; } },
-    { label: "About Amar Sufiyan (Creator Bio)", hint: "about.html", run: () => { window.location.href = "about.html"; } },
+    { label: "SecLoop OWASP & CVSS Workbench ↗", hint: "external", run: () => { window.open("https://little-sufi.github.io/SecLoop/", "_blank", "noopener"); } },
+    { label: "SOCPulse SIEM Triage Workbench ↗", hint: "external", run: () => { window.open("https://little-sufi.github.io/SOCPulse/", "_blank", "noopener"); } },
+    { label: "ESP32-R3X Hardware & Web Flasher ↗", hint: "external", run: () => { window.open("https://little-sufi.github.io/ESP32-R3X/", "_blank", "noopener"); } },
+    { label: "VICTOR AI Operator Portal ↗", hint: "external", run: () => { window.open("https://little-sufi.github.io/victor/", "_blank", "noopener"); } },
+    { label: "About Amar Sufiyan KC", hint: "about.html", run: () => { window.location.href = "about.html"; } },
     { label: "Connect · Direct Inquiries", hint: "contact.html", run: () => { window.location.href = "contact.html"; } },
-    { label: "Open LinkedIn · amarsufiyankc ↗", hint: "external", run: () => { window.open("https://www.linkedin.com/in/amarsufiyankc", "_blank", "noopener"); } },
+    { label: "GitHub Profile · @Little-Sufi ↗", hint: "external", run: () => { window.open("https://github.com/Little-Sufi", "_blank", "noopener"); } },
+    { label: "LinkedIn Profile · amarsufiyankc ↗", hint: "external", run: () => { window.open("https://www.linkedin.com/in/amarsufiyankc", "_blank", "noopener"); } },
     { label: "Copy Engineering Summary", hint: "clipboard", run: () => copyBriefBtns[0]?.click() }
   ];
 
@@ -357,12 +471,17 @@
     if (!cmdList) return;
     const q = query.trim().toLowerCase();
     const matches = COMMANDS.filter((c) => c.label.toLowerCase().includes(q) || c.hint.includes(q));
-    cmdList.innerHTML = "";
+    cmdList.replaceChildren();
     matches.forEach((cmd) => {
       const li = document.createElement("li");
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.innerHTML = `<span>${cmd.label}</span><span class="mono muted">${cmd.hint}</span>`;
+      const sLabel = document.createElement("span");
+      sLabel.textContent = cmd.label;
+      const sHint = document.createElement("span");
+      sHint.className = "mono muted";
+      sHint.textContent = cmd.hint;
+      btn.append(sLabel, sHint);
       btn.addEventListener("click", () => {
         cmd.run();
         closeCmd();

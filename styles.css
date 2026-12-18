@@ -1100,3 +1100,58 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* CSP-Clean Utility Classes (zero inline styles) */
+.row-gap { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.15rem; }
+.pt-sm { padding-top: 1rem; }
+.pt-md { padding-top: 1.5rem; }
+.mb-0 { margin-bottom: 0; }
+.m-0 { margin: 0; }
+.mt-md { margin-top: 1.25rem; }
+.mt-lg { margin-top: 1.4rem; }
+.h-tight { margin: 0 0 0.9rem; }
+.h-sub { margin: 0 0 1rem; }
+.h-sub-tight { margin: 0 0 0.35rem; }
+.h-risk { margin: 0 0 0.4rem; }
+.h-step { margin-top: 0.85rem; }
+.card-h { margin: 0.85rem 0 0.5rem; }
+.modal-h { margin-top: 0; }
+.link-sm { font-size: 0.84rem; }
+.lead-sm { margin: 0; font-size: 0.92rem; }
+.risk-detail { margin: 0.55rem 0 0; color: #cbd5e1; }
+.bp-side-card {
+  background: #050811;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 14px;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.bp-arch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+.bp-arch-list li {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  color: #cbd5e1;
+}
+.project-card h3 { margin: 0.75rem 0 0.45rem; }
+.arch-specs {
+  margin: 0.75rem 0 0;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #050811;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  display: grid;
+  gap: 0.3rem;
+}
