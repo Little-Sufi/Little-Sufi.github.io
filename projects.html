@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Work &amp; Case Studies — Amar Sufiyan (Little-sufi.dev)</title>
+  <meta name="description" content="Selected AI systems, AppSec guardrails, MCP subsystems, and full-stack software engineered by Amar Sufiyan." />
+  <link rel="canonical" href="https://little-sufi.pages.dev/projects.html" />
+  <meta property="og:title" content="Engineering Work &amp; Case Studies — Amar Sufiyan" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self';" />
+  <link rel="icon" href="assets/omniforge-logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/omniforge-logo.svg" alt="OMNIFORGE Logo" />
+        <span>
+          <span>little-sufi<span class="accent">.dev</span></span>
+          <span class="brand-sub">Amar Sufiyan</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="index.html">Overview</a>
+        <a href="omniforge.html">OMNIFORGE</a>
+        <a href="studio/index.html">Live Studio</a>
+        <a href="steps.html">Build Steps</a>
+        <a href="projects.html" class="active">Work</a>
+        <a href="about.html">About Amar</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cmd-trigger" id="cmdTrigger" type="button" title="Quick Jump (Ctrl+K)">
+          <span>Jump</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <a href="https://www.linkedin.com/in/amarsufiyankc" target="_blank" rel="noopener" class="btn btn-sm btn-linkedin">LinkedIn ↗</a>
+        <a href="contact.html" class="btn btn-sm btn-primary">Connect</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header container">
+      <div class="section-head row-between" style="margin-bottom:0;">
+        <div>
+          <span class="section-eyebrow mono">SELECTED ENGINEERING WORK BY AMAR SUFIYAN</span>
+          <h1 class="page-title">Systems &amp; technical case studies.</h1>
+          <p class="hero-subtitle" style="margin-bottom:0;">
+            Filter across AI infrastructure, security sandboxing, full-stack workspaces, and protocol extensibility.
+          </p>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="ai" type="button">AI Systems</button>
+          <button class="filter-btn" data-filter="security" type="button">Security</button>
+          <button class="filter-btn" data-filter="fullstack" type="button">Full-Stack &amp; Desktop</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" style="padding-top:1.5rem;">
+      <div class="grid-2" id="projectsGrid">
+        <article class="card project-card" data-category="fullstack">
+          <div class="project-top">
+            <span class="tag tag-accent">Full-Stack &amp; Desktop</span>
+            <span class="mono muted">Flagship</span>
+          </div>
+          <h3>OMNIFORGE Studio (Web + Native Desktop)</h3>
+          <p>
+            16-panel autonomous IDE pairing a Monaco code editor, 14-node workflow studio, live browser instance (`/studio/`), and a ~25 MB Tauri 2 + Rust + WebView2 desktop app.
+          </p>
+          <div class="tech-pills">
+            <span>TypeScript</span><span>React 18</span><span>Tauri 2</span><span>Rust</span>
+          </div>
+          <div class="project-links">
+            <a href="studio/index.html">Launch Live Studio →</a>
+            <a href="#" data-case="0">Read Case Study ↗</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="ai">
+          <div class="project-top">
+            <span class="tag tag-accent">AI Systems</span>
+            <span class="mono muted">packages/ai-engine</span>
+          </div>
+          <h3>Universal AI Router &amp; Context Engine</h3>
+          <p>
+            Resilient model layer spanning 20+ cloud and local runtimes (Ollama, NVIDIA NIM, OpenRouter, Groq) with adaptive `num_ctx` sizing, CUDA OOM auto-retry, and Multi-Key Vault.
+          </p>
+          <div class="tech-pills">
+            <span>Python 3.11</span><span>FastAPI</span><span>Ollama</span><span>25 Pytest Tests</span>
+          </div>
+          <div class="project-links">
+            <a href="omniforge.html">Inspect Architecture →</a>
+            <a href="#" data-case="1">Read Case Study ↗</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="security">
+          <div class="project-top">
+            <span class="tag tag-green">Security Engineering</span>
+            <span class="mono muted">Execution Sandbox</span>
+          </div>
+          <h3>Defense-in-Depth Agent Guardrails</h3>
+          <p>
+            Canonical path jailing (`FilesystemGuard`), 4-tier shell gating (`CommandRiskClassifier`), regex secret redaction (`SecretSanitizer`), and zero-hallucination scan guards.
+          </p>
+          <div class="tech-pills">
+            <span>AppSec</span><span>Path Jailing</span><span>Audit Logs</span><span>Anti-Hallucination</span>
+          </div>
+          <div class="project-links">
+            <a href="steps.html#risk-lab">Try Live Risk Guard →</a>
+            <a href="#" data-case="2">Read Case Study ↗</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="ai">
+          <div class="project-top">
+            <span class="tag">MCP &amp; Orchestration</span>
+            <span class="mono muted">packages/connectors</span>
+          </div>
+          <h3>12-Agent Swarm &amp; MCP Connector Bus</h3>
+          <p>
+            Parallel, Hierarchical, Competitive, and Hybrid agent swarm topologies paired with `stdio` / `SSE` / `WS` Model Context Protocol clients and 24 service connectors.
+          </p>
+          <div class="tech-pills">
+            <span>WebSockets</span><span>MCP Protocol</span><span>Plugin Sandbox</span><span>Pytest Verified</span>
+          </div>
+          <div class="project-links">
+            <a href="omniforge.html">Explore Topologies →</a>
+            <a href="#" data-case="3">Read Case Study ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p class="mono muted">© <span id="yearSpan"></span> Amar Sufiyan · <a href="https://little-sufi.pages.dev" class="accent">little-sufi.dev</a> · <a href="https://www.linkedin.com/in/amarsufiyankc" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+    <div class="footer-links mono muted">
+      <a href="index.html">Overview</a>
+      <a href="omniforge.html">OMNIFORGE</a>
+      <a href="studio/index.html">Live Studio</a>
+      <a href="steps.html">Build Steps</a>
+      <a href="projects.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="caseModal" hidden>
+    <div class="modal-dialog card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <span class="mono muted" id="modalMeta"></span>
+        <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close">✕</button>
+      </div>
+      <h2 id="modalTitle" style="margin-top:0;"></h2>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette -->
+  <div class="modal-backdrop" id="cmdModal" hidden>
+    <div class="cmd-dialog card" role="dialog" aria-modal="true" aria-label="Quick Navigation">
+      <input id="cmdInput" class="cmd-input" type="text" placeholder="Jump to any page, LinkedIn, or Live Studio..." autocomplete="off" />
+      <ul class="cmd-list" id="cmdList"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect with Amar Sufiyan — Little-sufi.dev</title>
+  <meta name="description" content="Direct engineering inquiries and technical collaboration with Amar Sufiyan (little-sufi.dev) across AI systems, full-stack architecture, and application security." />
+  <link rel="canonical" href="https://little-sufi.pages.dev/contact.html" />
+  <meta property="og:title" content="Connect with Amar Sufiyan — Little-sufi.dev" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self';" />
+  <link rel="icon" href="assets/omniforge-logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/omniforge-logo.svg" alt="OMNIFORGE Logo" />
+        <span>
+          <span>little-sufi<span class="accent">.dev</span></span>
+          <span class="brand-sub">Amar Sufiyan</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="index.html">Overview</a>
+        <a href="omniforge.html">OMNIFORGE</a>
+        <a href="studio/index.html">Live Studio</a>
+        <a href="steps.html">Build Steps</a>
+        <a href="projects.html">Work</a>
+        <a href="about.html">About Amar</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cmd-trigger" id="cmdTrigger" type="button" title="Quick Jump (Ctrl+K)">
+          <span>Jump</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <a href="https://www.linkedin.com/in/amarsufiyankc" target="_blank" rel="noopener" class="btn btn-sm btn-linkedin">LinkedIn ↗</a>
+        <a href="contact.html" class="btn btn-sm btn-primary">Connect</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header container">
+      <span class="section-eyebrow mono">DIRECT INQUIRIES · AMAR SUFIYAN</span>
+      <h1 class="page-title">Technical collaboration &amp; <span class="accent">engineering inquiries</span>.</h1>
+      <p class="hero-subtitle">
+        Open to Staff/Principal engineering conversations, founding technical partnerships, and AI security architecture.
+      </p>
+    </section>
+
+    <section class="section container" style="padding-top:1rem;">
+      <div class="contact-wrap card">
+        <div class="contact-info">
+          <span class="section-eyebrow mono">SELECT FOCUS AREA</span>
+          <h2>Connect with Amar Sufiyan.</h2>
+          <p>
+            Select a focus area to prefill your note, message directly on LinkedIn, or copy a concise engineering summary.
+          </p>
+
+          <div class="role-pills" aria-label="Focus Areas">
+            <button type="button" class="role-pill" data-role="AI Systems Architecture">AI Systems Architecture</button>
+            <button type="button" class="role-pill" data-role="Full-Stack Systems">Full-Stack Systems</button>
+            <button type="button" class="role-pill" data-role="Application Security & Sandboxing">AppSec &amp; Sandboxing</button>
+            <button type="button" class="role-pill" data-role="Founding Technical Partner">Founding Technical Partner</button>
+          </div>
+
+          <div class="contact-actions-stack">
+            <a href="https://www.linkedin.com/in/amarsufiyankc" target="_blank" rel="noopener" class="btn btn-linkedin btn-sm">
+              Message Amar on LinkedIn (amarsufiyankc) ↗
+            </a>
+            <button type="button" class="btn btn-ghost btn-sm" data-copy-brief>
+              Copy Engineering Summary
+            </button>
+          </div>
+
+          <div class="social-links">
+            <a href="studio/index.html">Live OMNIFORGE Studio →</a>
+            <a href="omniforge.html">Architecture Deep-Dive →</a>
+            <a href="steps.html#risk-lab">Security Sandbox →</a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" name="direct-inquiry" method="POST" novalidate>
+          <input type="hidden" id="roleInput" name="target_role" value="" />
+
+          <div class="field">
+            <label for="nameInput">Your Name / Organization</label>
+            <input id="nameInput" name="name" type="text" placeholder="Alex Rivera — Acme AI" required />
+          </div>
+          <div class="field">
+            <label for="emailInput">Work Email</label>
+            <input id="emailInput" name="email" type="email" placeholder="alex@company.com" required />
+          </div>
+          <div class="field">
+            <label for="messageInput">Scope / Context</label>
+            <textarea id="messageInput" name="message" rows="4" placeholder="Share team focus, technical scope, or conversation context..." required></textarea>
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">Prepare &amp; Copy Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p class="mono muted">© <span id="yearSpan"></span> Amar Sufiyan · <a href="https://little-sufi.pages.dev" class="accent">little-sufi.dev</a> · <a href="https://www.linkedin.com/in/amarsufiyankc" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+    <div class="footer-links mono muted">
+      <a href="index.html">Overview</a>
+      <a href="omniforge.html">OMNIFORGE</a>
+      <a href="studio/index.html">Live Studio</a>
+      <a href="steps.html">Build Steps</a>
+      <a href="projects.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="cmdModal" hidden>
+    <div class="cmd-dialog card" role="dialog" aria-modal="true" aria-label="Quick Navigation">
+      <input id="cmdInput" class="cmd-input" type="text" placeholder="Jump to any page, LinkedIn, or Live Studio..." autocomplete="off" />
+      <ul class="cmd-list" id="cmdList"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

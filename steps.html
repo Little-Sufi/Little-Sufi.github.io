@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Steps &amp; Security Guard Sandbox — Amar Sufiyan (Little-sufi.dev)</title>
+  <meta name="description" content="Interactive walkthrough of OMNIFORGE runtime instances, Terminal Bridge setup, Anti-Hallucination guards, Tauri desktop packaging, and live CommandRiskClassifier simulator." />
+  <link rel="canonical" href="https://little-sufi.pages.dev/steps.html" />
+  <meta property="og:title" content="OMNIFORGE Execution Steps &amp; Risk Guard Lab — Amar Sufiyan" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self';" />
+  <link rel="icon" href="assets/omniforge-logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/omniforge-logo.svg" alt="OMNIFORGE Logo" />
+        <span>
+          <span>little-sufi<span class="accent">.dev</span></span>
+          <span class="brand-sub">Amar Sufiyan</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="index.html">Overview</a>
+        <a href="omniforge.html">OMNIFORGE</a>
+        <a href="studio/index.html">Live Studio</a>
+        <a href="steps.html" class="active">Build Steps</a>
+        <a href="projects.html">Work</a>
+        <a href="about.html">About Amar</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cmd-trigger" id="cmdTrigger" type="button" title="Quick Jump (Ctrl+K)">
+          <span>Jump</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <a href="https://www.linkedin.com/in/amarsufiyankc" target="_blank" rel="noopener" class="btn btn-sm btn-linkedin">LinkedIn ↗</a>
+        <a href="contact.html" class="btn btn-sm btn-primary">Connect</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header container">
+      <span class="section-eyebrow mono">SEPARATE WORKFLOW STEPS &amp; INTERACTIVE SECURITY LAB</span>
+      <h1 class="page-title">From browser instance to <span class="gradient-text">hardened host execution</span>.</h1>
+      <p class="hero-subtitle">
+        Explore each runtime stage built by Amar Sufiyan — plus test OMNIFORGE’s deterministic 4-tier command risk classifier live below.
+      </p>
+    </section>
+
+    <section class="section container" style="padding-top:1rem;">
+      <div class="steps-shell">
+        <div class="step-tabs" role="tablist" aria-label="Build and Execution Steps">
+          <button class="step-tab active" data-step="step-1" type="button">
+            <small>STEP 01 · WEB INSTANCE</small>
+            <strong>Zero-Install Browser Studio</strong>
+          </button>
+          <button class="step-tab" data-step="step-2" type="button">
+            <small>STEP 02 · HOST BRIDGE</small>
+            <strong>WebSocket Terminal Bridge</strong>
+          </button>
+          <button class="step-tab" data-step="step-3" type="button">
+            <small>STEP 03 · RELIABILITY</small>
+            <strong>Tool Parser &amp; Context Compactor</strong>
+          </button>
+          <button class="step-tab" data-step="step-4" type="button">
+            <small>STEP 04 · NATIVE BUILD</small>
+            <strong>~25 MB Tauri 2 + Rust Desktop</strong>
+          </button>
+          <button class="step-tab" data-step="step-5" type="button">
+            <small>STEP 05 · VERIFICATION</small>
+            <strong>112 Pytest &amp; Strict TS Checks</strong>
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="step-panel" id="step-1">
+            <span class="tag tag-accent">INSTANCE 01 · CLIENT WORKBENCH</span>
+            <h3 style="margin-top:0.85rem;">Instant Browser IDE (`/studio/`)</h3>
+            <p>
+              Runs directly inside any modern browser using zero-key cloud gateways (Pollinations, G4F) or local Ollama (`127.0.0.1:11434`), complete with virtual workspace persistence, split code editor, live progress traces, rollback, stop control, and PDF parsing.
+            </p>
+            <div class="code-block">Route: /studio/index.html
+Capabilities: Multi-provider routing · Chat History Compaction · Rollback · Worked-For Trace</div>
+            <a href="studio/index.html" class="btn btn-primary btn-sm">Launch `/studio/` Instance →</a>
+          </div>
+
+          <div class="step-panel" id="step-2" hidden>
+            <span class="tag tag-green">INSTANCE 02 · NATIVE OS BRIDGE</span>
+            <h3 style="margin-top:0.85rem;">Local OS Terminal &amp; CORS Relay</h3>
+            <p>
+              Links the sandboxed browser IDE securely to local filesystem actions, authorized lab tooling (`nmap`, `curl`, `gobuster`), and local CORS-free model relaying on `ws://127.0.0.1:8765`.
+            </p>
+            <div class="code-block">python3 scripts/omniforge_terminal_bridge.py
+# Starts local WebSocket bridge ws://127.0.0.1:8765 + real host telemetry</div>
+          </div>
+
+          <div class="step-panel" id="step-3" hidden>
+            <span class="tag tag-accent">AI RELIABILITY · HALLUCINATION GUARD</span>
+            <h3 style="margin-top:0.85rem;">Multi-Format Parser &amp; Simulated Output Blocker</h3>
+            <p>
+              Handles real-world small-LLM quirks by parsing XML `&lt;tool_call&gt;`, Qwen/GLM `&lt;arg_key&gt;`, JSON payloads, and `&lt;function=...&gt;` blocks uniformly — while stripping leaked tags, compacting bloated histories, auto-retrying CUDA KV-cache OOMs, and rejecting fabricated `[CMD]` logs.
+            </p>
+            <div class="code-block">parseAgentToolCalls(raw) → XML &lt;name&gt; | Qwen &lt;arg_key&gt; | JSON | &lt;function&gt;
+sendChat() Anti-Hallucination → Blocks fake [CMD]/nmap output when 0 real tools executed</div>
+          </div>
+
+          <div class="step-panel" id="step-4" hidden>
+            <span class="tag">NATIVE DESKTOP · TAURI 2 + WEBVIEW2</span>
+            <h3 style="margin-top:0.85rem;">~25 MB Installer vs ~200 MB Electron Bloat</h3>
+            <p>
+              Pairs Rust + Tauri 2 + Microsoft Edge WebView2 with the compiled React 18 frontend (`apps/web/dist`) and standalone Python sidecar, shipping all 16 Studio views in an LZMA-compressed ~25 MB desktop installer.
+            </p>
+            <div class="code-block">UI: React 18 + TypeScript + Vite 6 + Monaco Editor (16 Workspace Views)
+Host: Rust + Tauri 2 (~25 MB vs ~150-220 MB Chromium bundles)
+Engine: FastAPI + WebSockets + 20+ Model Adapters</div>
+          </div>
+
+          <div class="step-panel" id="step-5" hidden>
+            <span class="tag tag-green">VERIFIED ENGINEERING · TEST MATRIX</span>
+            <h3 style="margin-top:0.85rem;">Continuous Pytest, Strict TypeScript &amp; Vite Builds</h3>
+            <p>
+              Core Python subsystems and frontend TypeScript bundles undergo automated regression verification across unit tests and production builds.
+            </p>
+            <div class="code-block">pytest packages/ai-engine/tests packages/agent-engine/tests packages/connectors/tests packages/plugins/tests
+# 112 documented monorepo backend unit tests (25 + 66 + 12 + 9)
+tsc -b --noEmit &amp;&amp; vite build</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Risk Classifier Simulator -->
+    <section class="section container" id="risk-lab">
+      <div class="card">
+        <span class="section-eyebrow mono">INTERACTIVE APPSEC DEMO · COMMANDRISKCLASSIFIER + FILESYSTEMGUARD</span>
+        <h2 style="margin:0 0 0.4rem;">Test OMNIFORGE’s Execution Guard Policy Live</h2>
+        <p class="muted" style="margin:0;">
+          Click a preset or type any shell command to simulate how OMNIFORGE’s documented Risk Classifier (Tiers 0–3) and canonical path guard evaluate agent actions:
+        </p>
+
+        <div class="risk-sandbox">
+          <div class="risk-presets">
+            <button type="button" class="risk-chip" data-cmd="git status">git status</button>
+            <button type="button" class="risk-chip" data-cmd="pytest packages/ai-engine/tests">pytest packages/ai-engine/tests</button>
+            <button type="button" class="risk-chip" data-cmd="nmap -sV 10.10.10.5">nmap -sV 10.10.10.5</button>
+            <button type="button" class="risk-chip" data-cmd="cat ../../etc/passwd">cat ../../etc/passwd</button>
+            <button type="button" class="risk-chip" data-cmd="sudo rm -rf /">sudo rm -rf /</button>
+          </div>
+
+          <div class="risk-input-row">
+            <input id="riskInput" class="risk-input" type="text" value="git status" aria-label="Command to evaluate" />
+            <button id="riskCheckBtn" type="button" class="btn btn-primary btn-sm">Evaluate Risk Tier</button>
+          </div>
+
+          <div id="riskResult" class="risk-result"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p class="mono muted">© <span id="yearSpan"></span> Amar Sufiyan · <a href="https://little-sufi.pages.dev" class="accent">little-sufi.dev</a> · <a href="https://www.linkedin.com/in/amarsufiyankc" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+    <div class="footer-links mono muted">
+      <a href="index.html">Overview</a>
+      <a href="omniforge.html">OMNIFORGE</a>
+      <a href="studio/index.html">Live Studio</a>
+      <a href="steps.html">Build Steps</a>
+      <a href="projects.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="cmdModal" hidden>
+    <div class="cmd-dialog card" role="dialog" aria-modal="true" aria-label="Quick Navigation">
+      <input id="cmdInput" class="cmd-input" type="text" placeholder="Jump to any page, LinkedIn, or Live Studio..." autocomplete="off" />
+      <ul class="cmd-list" id="cmdList"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

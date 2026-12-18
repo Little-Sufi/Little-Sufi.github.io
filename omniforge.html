@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMNIFORGE Architecture &amp; Live Instance — Amar Sufiyan (Little-sufi.dev)</title>
+  <meta name="description" content="Explore OMNIFORGE Studio engineered by Amar Sufiyan: live interactive browser IDE instance, 4-topology swarm simulator, monorepo architecture, and defense-in-depth security." />
+  <link rel="canonical" href="https://little-sufi.pages.dev/omniforge.html" />
+  <meta property="og:title" content="OMNIFORGE Architecture &amp; Live Instance — Amar Sufiyan" />
+  <meta property="og:description" content="Test the live OMNIFORGE Web Studio instance and inspect its 12-agent swarm and security sandbox architecture." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self';" />
+  <link rel="icon" href="assets/omniforge-logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/omniforge-logo.svg" alt="OMNIFORGE Logo" />
+        <span>
+          <span>little-sufi<span class="accent">.dev</span></span>
+          <span class="brand-sub">Amar Sufiyan</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="index.html">Overview</a>
+        <a href="omniforge.html" class="active">OMNIFORGE</a>
+        <a href="studio/index.html">Live Studio</a>
+        <a href="steps.html">Build Steps</a>
+        <a href="projects.html">Work</a>
+        <a href="about.html">About Amar</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cmd-trigger" id="cmdTrigger" type="button" title="Quick Jump (Ctrl+K)">
+          <span>Jump</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <a href="https://www.linkedin.com/in/amarsufiyankc" target="_blank" rel="noopener" class="btn btn-sm btn-linkedin">LinkedIn ↗</a>
+        <a href="contact.html" class="btn btn-sm btn-primary">Connect</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header container">
+      <span class="section-eyebrow mono">FLAGSHIP PLATFORM BY AMAR SUFIYAN</span>
+      <h1 class="page-title">OMNIFORGE <span class="gradient-text">Autonomous Engineering Ecosystem</span></h1>
+      <p class="hero-subtitle">
+        Engineered across Python, TypeScript, React, and Rust/Tauri 2 to decouple LLM reasoning from host execution, enforce strict security invariants, and run anywhere from a static browser page to local CUDA hardware.
+      </p>
+      <div class="hero-cta">
+        <a href="studio/index.html" class="btn btn-primary">Open Fullscreen `/studio/` Instance →</a>
+        <a href="steps.html" class="btn btn-ghost">Explore Execution Steps &amp; Risk Lab →</a>
+      </div>
+    </section>
+
+    <!-- Live Embedded OMNIFORGE Web Studio Instance -->
+    <section class="section container" style="padding-top:1rem;">
+      <div class="section-head row-between">
+        <div>
+          <span class="section-eyebrow mono">SEPARATE WEB INTERFACE INSTANCE</span>
+          <h2>Test the OMNIFORGE Web Studio live below.</h2>
+        </div>
+        <a href="studio/index.html" class="btn btn-sm btn-primary" target="_blank" rel="noopener">Launch Dedicated Tab ↗</a>
+      </div>
+
+      <div class="studio-frame-wrap">
+        <div class="studio-frame-bar">
+          <span class="mono muted">Mounted Route: <strong>/studio/index.html</strong> · Zero-Install Autonomous AI Studio</span>
+          <span class="tag tag-green">Live Interactive Instance</span>
+        </div>
+        <iframe
+          class="studio-iframe"
+          src="studio/index.html"
+          title="OMNIFORGE Web Studio Interactive Instance"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- Interactive Swarm Topology Explorer -->
+    <section class="section container">
+      <div class="card">
+        <span class="section-eyebrow mono">INTERACTIVE ORCHESTRATION INSPECTOR</span>
+        <h2 style="margin:0 0 0.35rem;">Explore OMNIFORGE’s 4 Swarm Execution Topologies</h2>
+        <p class="muted" style="margin:0;">Select a topology below to see how 12 specialized agent roles coordinate with concurrent file locks:</p>
+
+        <div class="swarm-grid" role="tablist" aria-label="Swarm Modes">
+          <button type="button" class="swarm-btn active" data-swarm="parallel">
+            <strong>Parallel Swarm</strong>
+            <span>Concurrent multi-module work</span>
+          </button>
+          <button type="button" class="swarm-btn" data-swarm="hierarchical">
+            <strong>Hierarchical Swarm</strong>
+            <span>Lead-delegated tier execution</span>
+          </button>
+          <button type="button" class="swarm-btn" data-swarm="competitive">
+            <strong>Competitive Swarm</strong>
+            <span>Rival outputs scored by judge</span>
+          </button>
+          <button type="button" class="swarm-btn" data-swarm="hybrid">
+            <strong>Hybrid Swarm</strong>
+            <span>Hierarchy + competitive critical path</span>
+          </button>
+        </div>
+
+        <div class="swarm-stage">
+          <div class="swarm-nodes" id="swarmNodes"></div>
+          <p class="muted" id="swarmDesc" style="margin:0;font-size:0.92rem;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Monorepo Package Matrix -->
+    <section class="section container">
+      <div class="section-head">
+        <span class="section-eyebrow mono">MONOREPO ARCHITECTURE MATRIX</span>
+        <h2>Modular packages designed for clean separation of concerns.</h2>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Path</th>
+              <th>Core Responsibilities</th>
+              <th>Verified Coverage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>@omniforge/ai-engine</strong></td>
+              <td class="mono muted">packages/ai-engine</td>
+              <td>20+ model adapters, Multi-Key Vault, 7 routing strategies, local Ollama/vLLM/LM Studio, CUDA OOM auto-retry</td>
+              <td><span class="tag tag-green">25 Pytest Tests</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>@omniforge/agent-engine</strong></td>
+              <td class="mono muted">packages/agent-engine</td>
+              <td>12 specialized personas, 4 swarm topologies, 10-step autonomous self-repair, 8-tier memory, Playwright &amp; 14-node workflows</td>
+              <td><span class="tag tag-green">66 Pytest Tests</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>@omniforge/connectors</strong></td>
+              <td class="mono muted">packages/connectors</td>
+              <td>Universal Connector SDK, 24 Cloud/DevOps/DB integrations, MCP protocol client (<code>stdio</code>, <code>SSE</code>, <code>WS</code>)</td>
+              <td><span class="tag tag-green">12 Pytest Tests</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>@omniforge/plugins</strong></td>
+              <td class="mono muted">packages/plugins</td>
+              <td>Capability-gated Plugin SDK, isolated sandbox boundaries, marketplace catalog &amp; lifecycle management</td>
+              <td><span class="tag tag-green">9 Pytest Tests</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>@omniforge/web &amp; Desktop</strong></td>
+              <td class="mono muted">apps/web · apps/desktop</td>
+              <td>React 18 + TypeScript Studio, Monaco Editor, 16 workspace views, Tauri 2 + Rust + WebView2 native packaging (~25 MB)</td>
+              <td><span class="tag tag-accent">Strict TS + Vite</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p class="mono muted">© <span id="yearSpan"></span> Amar Sufiyan · <a href="https://little-sufi.pages.dev" class="accent">little-sufi.dev</a> · <a href="https://www.linkedin.com/in/amarsufiyankc" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+    <div class="footer-links mono muted">
+      <a href="index.html">Overview</a>
+      <a href="omniforge.html">OMNIFORGE</a>
+      <a href="studio/index.html">Live Studio</a>
+      <a href="steps.html">Build Steps</a>
+      <a href="projects.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="cmdModal" hidden>
+    <div class="cmd-dialog card" role="dialog" aria-modal="true" aria-label="Quick Navigation">
+      <input id="cmdInput" class="cmd-input" type="text" placeholder="Jump to any page, LinkedIn, or Live Studio..." autocomplete="off" />
+      <ul class="cmd-list" id="cmdList"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
