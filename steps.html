@@ -24,7 +24,7 @@
         <img src="assets/omniforge-logo.svg" alt="OMNIFORGE Logo" />
         <span>
           <span>little-sufi<span class="accent">.dev</span></span>
-          <span class="brand-sub">Amar Sufiyan</span>
+          <span class="brand-sub">Amar Sufiyan KC</span>
         </span>
       </a>
 
@@ -33,7 +33,7 @@
         <a href="omniforge.html">OMNIFORGE</a>
         <a href="studio/index.html">Live Studio</a>
         <a href="steps.html" class="active">Build Steps</a>
-        <a href="projects.html">Work</a>
+        <a href="projects.html">All Systems</a>
         <a href="about.html">About Amar</a>
       </nav>
 
@@ -81,27 +81,27 @@
           </button>
           <button class="step-tab" data-step="step-5" type="button">
             <small>STEP 05 · VERIFICATION</small>
-            <strong>112 Pytest &amp; Strict TS Checks</strong>
+            <strong>207 Pytest &amp; Strict TS Checks</strong>
           </button>
         </div>
 
         <div class="card">
           <div class="step-panel" id="step-1">
             <span class="tag tag-accent">INSTANCE 01 · CLIENT WORKBENCH</span>
-            <h3 class="h-step">Instant Browser IDE (`/studio/`)</h3>
+            <h3 class="h-step">Instant Browser IDE (<code>/studio/</code>)</h3>
             <p>
-              Runs directly inside any modern browser using zero-key cloud gateways (Pollinations, G4F) or local Ollama (`127.0.0.1:11434`), complete with virtual workspace persistence, split code editor, live progress traces, rollback, stop control, and PDF parsing.
+              Runs directly inside any modern browser using zero-key cloud gateways (Pollinations, G4F) or local Ollama (<code>127.0.0.1:11434</code>), complete with virtual workspace persistence, split code editor, live progress traces, rollback, stop control, and PDF parsing.
             </p>
             <div class="code-block">Route: /studio/index.html
 Capabilities: Multi-provider routing · Chat History Compaction · Rollback · Worked-For Trace</div>
-            <a href="studio/index.html" class="btn btn-primary btn-sm">Launch `/studio/` Instance →</a>
+            <a href="studio/index.html" class="btn btn-primary btn-sm">Launch /studio/ Instance →</a>
           </div>
 
           <div class="step-panel" id="step-2" hidden>
             <span class="tag tag-green">INSTANCE 02 · NATIVE OS BRIDGE</span>
             <h3 class="h-step">Local OS Terminal &amp; CORS Relay</h3>
             <p>
-              Links the sandboxed browser IDE securely to local filesystem actions, authorized lab tooling (`nmap`, `curl`, `gobuster`), and local CORS-free model relaying on `ws://127.0.0.1:8765`.
+              Links the sandboxed browser IDE securely to local filesystem actions, authorized lab tooling (<code>nmap</code>, <code>curl</code>, <code>gobuster</code>), and local CORS-free model relaying on <code>ws://127.0.0.1:8765</code>.
             </p>
             <div class="code-block">python3 scripts/omniforge_terminal_bridge.py
 # Starts local WebSocket bridge ws://127.0.0.1:8765 + real host telemetry</div>
@@ -111,7 +111,7 @@ Capabilities: Multi-provider routing · Chat History Compaction · Rollback · W
             <span class="tag tag-accent">AI RELIABILITY · HALLUCINATION GUARD</span>
             <h3 class="h-step">Multi-Format Parser &amp; Simulated Output Blocker</h3>
             <p>
-              Handles real-world small-LLM quirks by parsing XML `&lt;tool_call&gt;`, Qwen/GLM `&lt;arg_key&gt;`, JSON payloads, and `&lt;function=...&gt;` blocks uniformly — while stripping leaked tags, compacting bloated histories, auto-retrying CUDA KV-cache OOMs, and rejecting fabricated `[CMD]` logs.
+              Handles real-world small-LLM quirks by parsing XML <code>&lt;tool_call&gt;</code>, Qwen/GLM <code>&lt;arg_key&gt;</code>, JSON payloads, and <code>&lt;function=...&gt;</code> blocks uniformly — while stripping leaked tags, compacting bloated histories, auto-retrying CUDA KV-cache OOMs, and rejecting fabricated <code>[CMD]</code> logs.
             </p>
             <div class="code-block">parseAgentToolCalls(raw) → XML &lt;name&gt; | Qwen &lt;arg_key&gt; | JSON | &lt;function&gt;
 sendChat() Anti-Hallucination → Blocks fake [CMD]/nmap output when 0 real tools executed</div>
@@ -121,7 +121,7 @@ sendChat() Anti-Hallucination → Blocks fake [CMD]/nmap output when 0 real tool
             <span class="tag">NATIVE DESKTOP · TAURI 2 + WEBVIEW2</span>
             <h3 class="h-step">~25 MB Installer vs ~200 MB Electron Bloat</h3>
             <p>
-              Pairs Rust + Tauri 2 + Microsoft Edge WebView2 with the compiled React 18 frontend (`apps/web/dist`) and standalone Python sidecar, shipping all 16 Studio views in an LZMA-compressed ~25 MB desktop installer.
+              Pairs Rust + Tauri 2 + Microsoft Edge WebView2 with the compiled React 18 frontend (<code>apps/web/dist</code>) and standalone Python sidecar, shipping all 16 Studio views in an LZMA-compressed ~25 MB desktop installer.
             </p>
             <div class="code-block">UI: React 18 + TypeScript + Vite 6 + Monaco Editor (16 Workspace Views)
 Host: Rust + Tauri 2 (~25 MB vs ~150-220 MB Chromium bundles)
@@ -135,7 +135,7 @@ Engine: FastAPI + WebSockets + 20+ Model Adapters</div>
               Core Python subsystems and frontend TypeScript bundles undergo automated regression verification across unit tests and production builds.
             </p>
             <div class="code-block">pytest packages/ai-engine/tests packages/agent-engine/tests packages/connectors/tests packages/plugins/tests
-# 112 documented monorepo backend unit tests (25 + 66 + 12 + 9)
+# 207 passing monorepo backend unit tests (53 + 131 + 12 + 11)
 tsc -b --noEmit &amp;&amp; vite build</div>
           </div>
         </div>
@@ -172,13 +172,13 @@ tsc -b --noEmit &amp;&amp; vite build</div>
   </main>
 
   <footer class="footer container">
-    <p class="mono muted">© <span id="yearSpan"></span> Amar Sufiyan · <a href="https://little-sufi.pages.dev" class="accent">little-sufi.dev</a> · <a href="https://www.linkedin.com/in/amarsufiyankc" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+    <p class="mono muted">© <span id="yearSpan"></span> Amar Sufiyan KC · <a href="https://little-sufi.pages.dev" class="accent">little-sufi.dev</a> · <a href="https://github.com/Little-Sufi" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://www.linkedin.com/in/amarsufiyankc" target="_blank" rel="noopener">LinkedIn ↗</a></p>
     <div class="footer-links mono muted">
       <a href="index.html">Overview</a>
       <a href="omniforge.html">OMNIFORGE</a>
       <a href="studio/index.html">Live Studio</a>
       <a href="steps.html">Build Steps</a>
-      <a href="projects.html">Work</a>
+      <a href="projects.html">All Systems</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
     </div>

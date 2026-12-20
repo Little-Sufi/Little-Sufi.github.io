@@ -694,10 +694,12 @@ a {
 
 .terminal-code {
   margin: 0;
-  padding: 1.2rem;
-  font-size: 0.83rem;
+  padding: 1.1rem;
+  font-size: 0.78rem;
   color: #bae6fd;
   overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* Interactive Steps Explorer */
@@ -833,6 +835,19 @@ a {
   font-weight: 500;
   flex-wrap: wrap;
 }
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.link-btn:hover,
+.project-links a:hover { text-decoration: underline; }
+code { overflow-wrap: anywhere; }
 
 /* Table */
 .data-table-wrap {
@@ -1094,6 +1109,15 @@ a {
 }
 
 @media (max-width: 560px) {
+  .container {
+    width: min(var(--max-w), calc(100% - 1.5rem));
+  }
+  .nav-inner { gap: 0.5rem; }
+  .brand { font-size: 0.92rem; min-width: 0; gap: 0.45rem; }
+  .brand img { width: 22px; height: 22px; }
+  .nav-actions { gap: 0.4rem; flex-shrink: 0; }
+  .nav-actions .btn-linkedin { display: none; }
+  .nav-actions .btn-sm { padding: 0.4rem 0.65rem; font-size: 0.78rem; }
   .metrics-strip,
   .swarm-grid,
   .grid-3 {

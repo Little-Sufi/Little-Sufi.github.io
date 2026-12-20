@@ -47,7 +47,7 @@
     "Amar Sufiyan KC (@Little-Sufi) — Cybersecurity Specialist & Autonomous AI Systems Architect",
     "Portfolio: https://little-sufi.pages.dev | Studio: https://little-sufi.pages.dev/studio/",
     "GitHub: https://github.com/Little-Sufi | LinkedIn: https://www.linkedin.com/in/amarsufiyankc",
-    "Core Systems: OMNIFORGE (12-agent IDE & ~25 MB Tauri desktop, 215+ tests), SecLoop (OWASP 2025 + --posture + AI Assistant, 7/7 E2E), SOCPulse (SIEM + SQLite Watcher + AI Analyst, 6/6 tests), ESP32-R3X (RF/Wireless, 52/52 tests), VICTOR (Gemini Live + Ollama + MCP, 195/195 tests)."
+    "Core Systems: OMNIFORGE (12-agent IDE & ~25 MB Tauri desktop, 207 backend tests passing), SecLoop (OWASP 2025 + --posture + AI Assistant, 7/7 E2E), SOCPulse (SIEM + SQLite Watcher + AI Analyst, 6/6 tests), ESP32-R3X (RF/Wireless, 52/52 tests), VICTOR (Gemini Live + Ollama + MCP, 195/195 tests)."
   ].join("\n");
 
   copyBriefBtns.forEach((btn) => {
@@ -240,7 +240,7 @@
       points: [
         "Dynamically queries attached API keys and local Ollama/vLLM endpoints to list only active models (preventing discontinued 404/410 model errors).",
         "Adaptive num_ctx sizing and automatic recovery from CUDA out-of-memory errors on consumer GPUs.",
-        "Multi-format tool-call parser (XML, Qwen <arg_key>, JSON, <function>) backed by 25 Pytest unit tests."
+        "Multi-format tool-call parser (XML, Qwen <arg_key>, JSON, <function>) backed by 53 passing Pytest unit tests."
       ],
       links: [
         { label: "Inspect Monorepo Matrix →", href: "omniforge.html" }
